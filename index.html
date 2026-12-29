@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Portfolio Aji Pandean</title>
-<meta name="claude:search" content="Portfolio pribadi Aji Pandean, software engineer di Bali. Pengunjung bisa memutar orbit 3D berisi proyek, menyaring proyek menurut keahlian, membuka kode di GitHub, menyalin email, dan mengunduh CV PDF. Tampilannya futuristik, bertema planet merah, dari orbit yang gelap sampai permukaan yang terang. Juga dikenal sebagai profile page atau resume online.">
+<meta name="claude:search" content="Portfolio pribadi Aji Pandean, software engineer di Bali. Pengunjung bisa memutar orbit 3D berisi proyek, mengunjungi planet tiap proyek untuk melihat detailnya, menyaring proyek menurut keahlian, membuka kode di GitHub, menyalin email, dan mengunduh CV PDF. Tampilannya futuristik, bertema planet merah, dari orbit yang gelap sampai permukaan yang terang. Juga dikenal sebagai profile page atau resume online.">
 <meta name="description" content="Aji Pandean, software engineer dan Tech Founder di Bali. Dari gagasan, menjadi kenyataan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.js":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js"},"integrity":{"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js":"sha384-2o6Brc+6k9FL4RKEg+Vu8Go3AJDwxyDwy786tCvLULIju/uivk9dVjFze1elAFor","https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js":"sha384-xC/gdq0/L1f2KDPCT9xBvgfu2mVvrdP+uVwZlsOW4A4XobpdhQWNE/iNWNMyAr6d"}}</script>
 <style>
 :root{--bg:#1f0610;--panel:#2c0915;--ink:#fff1ee;--soft:#e3b9b8;--line:#ffd9d226;--red:#d42a35;--hot:#ff8a76;--dawn:#f6cfc8;--dark:#1f0610;--h:104px}
 *{box-sizing:border-box;min-width:0}
@@ -49,6 +53,10 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 #orb button span{display:block;padding:5px 13px;border:1px solid #ffffff59;border-radius:99px;background:#2c0915f0;transition:background .2s,border-color .2s,color .2s}
 #orb button:hover span,#orb button:focus-visible span{background:var(--dawn);border-color:var(--dawn);color:var(--dark)}
 
+/* Saat digulir, hero diam di belakang dan isi halaman melintas di atas planetnya. */
+.hero{z-index:0}.facts,main{position:relative;z-index:1}.end,footer{z-index:1}main{background:linear-gradient(#0000,var(--bg) 110px)}
+@media(min-width:681px){.hero::after{content:"";position:absolute;inset:auto 0 0;height:16%;z-index:5;background:linear-gradient(#0000,var(--bg));pointer-events:none}}
+
 /* Tagline memadat kata demi kata: gagasan yang tipis menjadi kenyataan yang kokoh. */
 .say h1 span{display:inline-block;font-weight:200;animation:solid 1.5s cubic-bezier(.2,.8,.2,1) both}
 .say h1 span:nth-of-type(2){font-weight:350;animation-delay:.12s}.say h1 span:nth-of-type(3){font-weight:550;animation-delay:.3s}.say h1 span:nth-of-type(4){font-weight:800;animation-delay:.48s}
@@ -61,7 +69,7 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 #pause{position:absolute;right:max(4vw,18px);bottom:18px;z-index:7;width:46px;height:46px;border:1px solid #ffffff59;border-radius:50%;background:#2c0915f0;color:#fff;cursor:pointer;transition:border-color .3s}#pause:hover{border-color:#fff}#pause svg{display:block;margin:auto}
 
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;padding-top:44px}
-.facts .wrap div{color:var(--soft)}
+.facts .wrap div{color:#ffe9e5}
 .facts b{display:block;font-size:clamp(32px,3.8vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.2;color:#fff}
 
 .top{display:grid;gap:16px;margin-bottom:34px}
@@ -84,14 +92,12 @@ nav .btn{gap:0}
 .play{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:30px clamp(20px,3vw,40px);border-radius:32px;background:var(--dawn);color:var(--dark)}
 .play h4{margin:0 0 4px;font-size:27px;font-weight:600;letter-spacing:-.025em;line-height:1.2}.play p{color:#642330}
 .play .btn{background:var(--dark);border-color:var(--dark);color:#fff}.play .btn:hover{box-shadow:0 0 0 5px #1f061026}.play :focus-visible{outline-color:var(--dark)}
-.hit .art::before{animation:hit 1.8s}@keyframes hit{30%{box-shadow:0 0 0 14px #ff8a7638,0 0 90px 10px #ff8a76}}
 .art{--p:#cf3a3c;position:relative;width:min(100% + max(4vw,18px),108vh);margin-inline:calc(-1*max(4vw,18px)) 0;padding-block:13%}
 .work article:nth-child(even) .art{margin-inline:0 calc(-1*max(4vw,18px));justify-self:end}
 @supports(animation-timeline:view()){.art{animation:dekati linear both;animation-timeline:view()}}
 @keyframes dekati{0%{transform:translateY(70px) scale(.6)}46%,58%{transform:none}100%{transform:translateY(-40px) scale(1.1)}}
 .art::before{content:"";position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,var(--p),#4a0e1c 58%,#2a0813 86%);box-shadow:-10px -10px 50px -16px var(--p)}
 .art::after{content:"";position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:1;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cg fill='%23ffe0d4'%3E%3Cpath d='M30 62q40-34 92-16t70 4q-22 34-72 30T30 62zM150 122q48-26 86-6t74-2q-24 40-82 34t-78-26zM250 40q34-20 62-4t38 10q-30 24-62 16t-38-22zM40 148q32-18 62-4t34 14q-34 20-62 12T40 148zM330 92q26-14 46 0t16 12q-26 14-44 6t-18-18zM180 176q40-12 80 0q-40 14-80 0zM120 18q40-10 70 0q-36 12-70 0z'/%3E%3C/g%3E%3C/svg%3E") 0 0/200% 100%;opacity:.26;transform:rotate(-12deg);-webkit-mask:radial-gradient(circle at 38% 34%,#000 12%,#0000 68%);mask:radial-gradient(circle at 38% 34%,#000 12%,#0000 68%);animation:putar 26s linear infinite reverse}
-::view-transition-group(planet){z-index:2;animation-duration:1s;animation-timing-function:cubic-bezier(.6,0,.2,1)}::view-transition-old(planet),::view-transition-new(planet){height:100%;object-fit:contain}::view-transition-old(root),::view-transition-new(root){animation-duration:.7s}
 @keyframes putar{from{background-position-x:200%}}.jeda .art::after{animation-play-state:paused}
 #p-prax .art{--p:#a3265c}#p-kuru .art{--p:#dd6a3c}#p-star .art{--p:#69204f}#p-sb3 .art{--p:#c2415a}
 .art svg{position:relative;z-index:1;transition:transform .7s cubic-bezier(.2,.8,.2,1);display:block;width:100%;height:auto;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
@@ -131,12 +137,41 @@ nav .btn{gap:0}
 footer{position:relative;margin-top:-1px;padding-block:24px;background:var(--dawn);font-size:15px;color:#642330;text-align:center}
 #note{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--dark);color:#fff;border:1px solid var(--hot);padding:12px 22px;border-radius:99px;width:max-content;max-width:calc(100vw - 32px)}#note:empty{display:none}
 
+/* Kunjungan: kamera mendarat di planet proyek, detailnya muncul di langitnya. */
+html:has(#visit[open]){overflow:hidden}
+#visit{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:var(--bg);color:var(--ink)}
+#visit::backdrop{background:none}
+#visit::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 78%,color-mix(in srgb,var(--p) 62%,#1f0610),color-mix(in srgb,var(--p) 22%,#1f0610) 62%,#1f0610);opacity:var(--sky,1)}
+#visit canvas{position:absolute;inset:0;width:100%;height:100%}
+#visit .isi{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(96px,15vh,150px) max(4vw,18px) 40vh}
+#visit .isi>div{max-width:1140px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(32px,6vw,84px)}
+#visit .kepala{display:grid;gap:14px;align-content:start}
+#visit h2{font-size:clamp(34px,4.4vw,60px);line-height:1.05}#visit p,#visit li{color:#ffe9e5}#visit .tag{font-size:19px}
+#visit .row{margin-top:10px}
+#visit li b{display:block;margin-bottom:4px;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:#fff}
+#visit ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;align-content:start}
+#pulang{position:absolute;z-index:2;top:20px;left:max(4vw,18px);background:#2c0915e6}
+@media(max-width:900px){#visit .isi>div{grid-template-columns:minmax(0,1fr)}#visit .isi{background:linear-gradient(#1f061000 45%,#1f0610a6 78%)}}
+@media(max-width:560px){#visit ul{grid-template-columns:minmax(0,1fr);gap:22px}#visit .isi{padding-top:92px}}
+
+/* Jarak kamera berubah tiap proyek: Praxia dari dekat, Kurukuru di tengah, dua terakhir berdampingan dari jauh. */
+@media(min-width:901px){
+.work{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}.work article{grid-column:1/-1}
+#p-prax :is(.txt,.play,.ai){position:relative;z-index:1}
+#p-prax .art::before,#p-prax .art::after{inset:8% auto auto 50%;width:140%;height:auto;margin:0;translate:-42%}
+#p-kuru,#p-star,#p-sb3{scroll-margin-top:0}
+#p-kuru{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+#p-kuru .art{width:min(100%,92vh);margin:0;justify-self:center;padding-block:3%}
+#p-kuru .txt{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}#p-kuru .txt ul{grid-area:1/2/span 2}#p-kuru .tech{grid-area:3/2}
+.work:not(:has(#p-star[hidden],#p-sb3[hidden])) :is(#p-star,#p-sb3){grid-column:auto;grid-template:auto/minmax(0,1fr);align-content:start}
+.work:not(:has(#p-star[hidden],#p-sb3[hidden])) :is(#p-star,#p-sb3) .art{order:0;width:100%;margin:0;padding-block:6%}
+}
 @media(max-width:900px){:root{--h:68px}.path{grid-template-columns:repeat(2,minmax(0,1fr));border:0}.path li{border-top:1px solid #ffffff59}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.work article,.work article:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-rows:auto;scroll-margin-top:0}.work article:nth-child(even) .art{order:0}.work .art,.work article:nth-child(even) .art{width:auto;justify-self:stretch;margin-inline:calc(-1*max(4vw,18px))}.ai{grid-template-columns:minmax(0,1fr)}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tech{grid-column:2}nav div{gap:18px}}
 @media(max-width:680px){
 :root{--h:36px}nav a:not(.btn):not([href="#kontak"]){display:none}nav .btn span{display:none}
 .hero{background:linear-gradient(#0000 84%,var(--bg)),radial-gradient(110% 46% at 50% 76%,#6b1424 0,#3a0b18 55%,var(--bg) 100%)}
 .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
-.say{padding-top:108px;gap:20px}.say p{font-size:16px}
+.say{padding-top:108px;gap:20px}.say .btn{padding-inline:17px}.say p{font-size:16px}
 #orb{height:480px;min-height:0;margin-inline:-12px}
 .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
 .path,.old article,.ai ul{grid-template-columns:minmax(0,1fr)}.old .tech{grid-column:1}
@@ -172,30 +207,31 @@ footer{position:relative;margin-top:-1px;padding-block:24px;background:var(--daw
 
 <section class="band end" id="kontak"><div class="wrap"><h2>Punya ide yang menunggu dibangun?</h2><p>Proyek baru, kolaborasi, atau obrolan teknis, ceritakan saja. Aku siap menyimak.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Salin email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div></section>
 <footer><div class="wrap">Muhamad Aji Pandean Mertayasa, Bali, Indonesia</div></footer>
+<dialog id="visit" aria-labelledby="vjudul"><canvas aria-hidden="true"></canvas><div class="isi" tabindex="-1"><div id="vdata"></div></div><button class="btn alt" id="pulang">Kembali ke orbit</button></dialog>
 <div id="hint" aria-hidden="true">Geser</div>
 <div id="note" role="status"></div>
 
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const line='fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.500"',hot='fill="none" stroke="#ff8a76" stroke-width="2"';
-const plane=(y,c,t)=>`<path d="M320 ${y-74} 520 ${y} 320 ${y+74} 120 ${y}z" fill="#2c0915" fill-opacity=".82" stroke="${c}" stroke-width="1.500"/><path d="M320 ${y-50} 455 ${y}M286 ${y-37} 421 ${y+13}M252 ${y-24} 387 ${y+26}" stroke="${c}" stroke-opacity=".35"/><path d="M520 ${y}h28" stroke="${c}"/><text x="554" y="${y+8}" fill="#fff" font-size="22">${t}</text>`;
+const plane=(y,c,t)=>`<g class="lapis"><path d="M320 ${y-74} 520 ${y} 320 ${y+74} 120 ${y}z" fill="#2c0915" fill-opacity=".82" stroke="${c}" stroke-width="1.500"/><path d="M320 ${y-50} 455 ${y}M286 ${y-37} 421 ${y+13}M252 ${y-24} 387 ${y+26}" stroke="${c}" stroke-opacity=".35"/><path d="M520 ${y}h28" stroke="${c}"/><text x="554" y="${y+8}" fill="#fff" font-size="22">${t}</text></g>`;
 const belt='M100 190a220 84 0 1 0 440 0a220 84 0 1 0-440 0';
 const sushi=`<ellipse rx="34" ry="13" fill="#2c0915" stroke="#fff" stroke-opacity=".7"/><path d="M-20-4q0-14 20-14t20 14q-20 8-40 0z" fill="#d42a35"/><path d="M-10-15l-5 11M2-17l-5 14M13-15l-5 12" stroke="#ffc2c6" stroke-width="1.500"/>`;
 const stars=[[250,70],[385,92],[296,176],[322,184],[348,192],[262,290],[392,276],[318,48]],links=[[0,7],[7,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]];
-const block=(x,y,w,t,c)=>`<path d="M${x} ${y+8}q0-8 8-8h16l7 7h18l7-7H${x+w-8}q8 0 8 8v30q0 8-8 8H${x+56}l-7 7H${x+31}l-7-7H${x+8}q-8 0-8-8z" fill="${c}" stroke="#fff" stroke-opacity=".6"/><text x="${x+18}" y="${y+33}" fill="#fff" font-size="21">${t}</text>`;
+const block=(x,y,w,t,c)=>`<g class="blok"><path d="M${x} ${y+8}q0-8 8-8h16l7 7h18l7-7H${x+w-8}q8 0 8 8v30q0 8-8 8H${x+56}l-7 7H${x+31}l-7-7H${x+8}q-8 0-8-8z" fill="${c}" stroke="#fff" stroke-opacity=".6"/><text x="${x+18}" y="${y+33}" fill="#fff" font-size="21">${t}</text></g>`;
 const art={
-les:'<g transform="translate(-100)">'+plane(252,'#ffffff8c','Situs web')+plane(180,'#ffffffb3','Portal siswa')+plane(108,'#ff8a76','Panel admin')+[[320,34],[120,108],[520,108]].map(([x,y])=>`<path d="M${x} ${y}v144" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 6"/>`).join('')+`<circle r="5" fill="#ff8a76"><animateMotion dur="4s" repeatCount="indefinite" path="M320 182V326"/></circle></g>`,
+les:'<g transform="translate(-100)">'+plane(252,'#ffffff8c','Situs web')+plane(180,'#ffffffb3','Portal siswa')+plane(108,'#ff8a76','Panel admin')+'<g class="tali">'+[[320,34],[120,108],[520,108]].map(([x,y])=>`<path d="M${x} ${y}v144" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 6"/>`).join('')+`<circle r="5" fill="#ff8a76"><animateMotion dur="4s" repeatCount="indefinite" path="M320 182V326"/></circle></g></g>`,
 kuru:`<ellipse cx="320" cy="190" rx="262" ry="106" ${line}/><ellipse cx="320" cy="190" rx="176" ry="60" ${line}/><path d="${belt}" ${hot} stroke-opacity=".5" stroke-dasharray="2 9"/><text x="320" y="226" text-anchor="middle" font-size="104" fill="#fff" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif">回</text>${[0,1,2,3,4,5].map(i=>`<g>${sushi}<animateMotion dur="24s" begin="-${i*4}s" repeatCount="indefinite" path="${belt}"/></g>`).join('')}`,
-prax:Array.from({length:23},(_,i)=>{const h=10+70*Math.abs(Math.sin(i*.9)*Math.sin((i+1)/24*Math.PI));return`<rect x="${40+i*9}" y="${180-h/2}" width="3" height="${h.toFixed(1)}" rx="1.500" fill="${i%5==2?'#ff8a76':'#fff'}"><animate attributeName="opacity" values="1;.35;1" dur="1.800s" begin="-${(i*.13).toFixed(2)}s" repeatCount="indefinite"/></rect>`}).join('')+`<path d="M250 180h50c60 0 50-90 120-90h30M300 180h150M300 180c60 0 50 90 120 90h30" ${line}/><path d="M250 180h50c60 0 50-90 120-90h30" ${hot}/><circle cx="300" cy="180" r="7" fill="#2c0915" stroke="#fff"/>${[['はい',90],['ええと',180],['いいえ',270]].map(([t,y],i)=>`<rect x="450" y="${y-26}" width="130" height="52" rx="26" fill="${i?'#2c0915':'#d42a35'}" stroke="#fff" stroke-opacity="${i?.5:0}"/><text x="515" y="${y+7}" text-anchor="middle" fill="#fff" font-size="20">${t}</text>`).join('')}`,
-star:Array.from({length:70},(_,i)=>`<circle cx="${(i*193+37)%640}" cy="${(i*131+19)%360}" r="${.6+i%3*.5}" fill="#fff" opacity="${.25+i%4*.15}"/>`).join('')+`<circle cx="320" cy="180" r="158" ${line} stroke-opacity=".2"/>`+links.map(([a,b])=>`<path d="M${stars[a]} ${stars[b]}" stroke="#fff" stroke-opacity=".5"/>`).join('')+stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i==0||i==6?13:9}" fill="${i==0?'#ff8a76':'#fff'}" opacity=".16"/><circle cx="${x}" cy="${y}" r="${i==0||i==6?5:3.500}" fill="${i==0?'#ff8a76':'#fff'}"><animate attributeName="opacity" values="1;.45;1" dur="${3+i%3}s" begin="-${i}s" repeatCount="indefinite"/></circle>`).join('')+`<text x="418" y="284" fill="#fff" font-size="22">Orion</text>`,
-sb3:block(70,72,230,'saat diklik','#4a0f1c')+block(70,122,230,'ulangi 10 kali','#d42a35')+block(96,172,204,'gerak maju','#4a0f1c')+block(96,222,204,'katakan Halo','#4a0f1c')+`<path d="M330 180h50" ${hot} stroke-dasharray="4 5"/><rect x="400" y="80" width="180" height="200" rx="16" fill="#2c0915" stroke="#fff" stroke-opacity=".55"/><g font-size="22" fill="#fff"><text x="452" y="131">Ulangi</text><text x="452" y="179">Gerak</text><text x="452" y="227">Bicara</text></g><path d="m420 122 5 6 10-12m-15 54 5 6 10-12m-15 54 5 6 10-12" ${hot}/><path d="M420 254h140" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/><path d="M420 254h140" stroke="#ff8a76" stroke-width="5" stroke-linecap="round"/>`};
+prax:Array.from({length:23},(_,i)=>{const h=10+70*Math.abs(Math.sin(i*.9)*Math.sin((i+1)/24*Math.PI));return`<rect x="${40+i*9}" y="${180-h/2}" width="3" height="${h.toFixed(1)}" rx="1.500" fill="${i%5==2?'#ff8a76':'#fff'}"><animate attributeName="opacity" values="1;.35;1" dur="1.800s" begin="-${(i*.13).toFixed(2)}s" repeatCount="indefinite"/></rect>`}).join('')+`<path d="M250 180h50c60 0 50-90 120-90h30M300 180h150M300 180c60 0 50 90 120 90h30" ${line}/><path class="cabang" pathLength="1" stroke-dasharray="1" d="M250 180h50c60 0 50-90 120-90h30" ${hot}/><circle cx="300" cy="180" r="7" fill="#2c0915" stroke="#fff"/>${[['はい',90],['ええと',180],['いいえ',270]].map(([t,y],i)=>`<g class="pilih"><rect x="450" y="${y-26}" width="130" height="52" rx="26" fill="${i?'#2c0915':'#d42a35'}" stroke="#fff" stroke-opacity="${i?.5:0}"/><text x="515" y="${y+7}" text-anchor="middle" fill="#fff" font-size="20">${t}</text></g>`).join('')}`,
+star:Array.from({length:70},(_,i)=>`<circle cx="${(i*193+37)%640}" cy="${(i*131+19)%360}" r="${.6+i%3*.5}" fill="#fff" opacity="${.25+i%4*.15}"/>`).join('')+`<circle cx="320" cy="180" r="158" ${line} stroke-opacity=".2"/>`+links.map(([a,b])=>`<path class="rasi" pathLength="1" stroke-dasharray="1" d="M${stars[a]} ${stars[b]}" stroke="#fff" stroke-opacity=".5"/>`).join('')+stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i==0||i==6?13:9}" fill="${i==0?'#ff8a76':'#fff'}" opacity=".16"/><circle cx="${x}" cy="${y}" r="${i==0||i==6?5:3.500}" fill="${i==0?'#ff8a76':'#fff'}"><animate attributeName="opacity" values="1;.45;1" dur="${3+i%3}s" begin="-${i}s" repeatCount="indefinite"/></circle>`).join('')+`<text x="418" y="284" fill="#fff" font-size="22">Orion</text>`,
+sb3:block(70,72,230,'saat diklik','#4a0f1c')+block(70,122,230,'ulangi 10 kali','#d42a35')+block(96,172,204,'gerak maju','#4a0f1c')+block(96,222,204,'katakan Halo','#4a0f1c')+`<path d="M330 180h50" ${hot} stroke-dasharray="4 5"/><rect x="400" y="80" width="180" height="200" rx="16" fill="#2c0915" stroke="#fff" stroke-opacity=".55"/><g font-size="22" fill="#fff"><text x="452" y="131">Ulangi</text><text x="452" y="179">Gerak</text><text x="452" y="227">Bicara</text></g><path class="cek" d="m420 122 5 6 10-12m-15 54 5 6 10-12m-15 54 5 6 10-12" ${hot}/><path d="M420 254h140" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/><path class="skor" pathLength="1" stroke-dasharray="1" d="M420 254h140" stroke="#ff8a76" stroke-width="5" stroke-linecap="round"/>`};
 const gh='https://github.com/';
 const now=[
-{a:'les',go:['Lihat kelasnya dari dekat','Kenali sekolah coding dan robotik di Bali untuk anak 6–17 tahun, tempat platform ini bekerja.','Kunjungi Leskoding','https://leskodingedu.com'],h:'Satu platform untuk menjalankan sekolah coding.',n:'Leskoding',t:'Platform Leskoding Edutech & Community',r:'Tech Founder',d:'Feb 2025 – sekarang',k:['Backend','Web','AI','Cloud'],l:['Absensi, invoice, gaji tutor, kurikulum, dan laporan keuangan dalam satu panel','Portal siswa yang terasa seperti game, lengkap dengan peta, arena, dan leaderboard','Situs web yang kontennya berganti tanpa menyentuh kode'],ai:[['Catatan jadi laporan','Catatan tutor berubah menjadi laporan perkembangan dan saran untuk orang tua. Nama siswa disamarkan sebelum sampai ke AI.'],['Tantangan baru, terjadwal','AI meracik tantangan Scratch lengkap dengan rubrik nilainya. Hasilnya masuk sebagai draf untuk ditinjau.'],['Angka jadi arah','Laporan keuangan dan operasional diringkas menjadi apa yang berubah, apa yang penting, dan apa langkah berikutnya.']],s:'Laravel, Filament, Next.js, OpenAI API, Docker'},
-{a:'prax',go:['Ceritanya menunggu suaramu','Bicara atau ketik dalam bahasa Jepang, lalu lihat ke mana ceritanya berbelok. Cukup daftar dengan email.','Main Praxia sekarang','https://praxia.ajipandean.com'],h:'Bicara bahasa Jepang, lalu lihat ceritanya berubah.',n:'Praxia',t:'Praxia',r:'Proyek pribadi',d:'Des 2026',k:['Backend','Web','AI','Cloud'],l:['Visual novel yang dimainkan dengan suaramu sendiri','Setiap kalimat bisa membelokkan arah cerita','Biaya AI terkendali lewat batas pemakaian harian'],ai:[['Game Master yang menyimak','AI menilai bunyi, bentuk, dan makna setiap ucapan, lalu server menjaga aturan mainnya.'],['Tokoh yang hidup','Setiap tokoh membalas sesuai peran dan emosinya, dengan suara sintetis dari VOICEVOX.'],['Diuji, bukan ditebak','81 dari 90 penilaian model sepenuhnya tepat dalam uji Desember 2026.']],s:'Go, OpenAI API, VOICEVOX, SQLite, Docker'},
-{a:'kuru',h:'Gambar kanjinya, ambil sushinya.',n:'Kurukuru',t:'Kurukuru Kanji',r:'Proyek pribadi',d:'Nov 2026',k:['Backend','Mobile','Web','Cloud'],l:['Belajar kanji JLPT di atas ban sushi yang terus berputar','2.211 kanji dan 17.135 kata di kamus bawaannya','Setiap pembelian Google Play diverifikasi server'],s:'Flutter, Go, PostgreSQL, Docker'},
-{a:'star',h:'Setiap kenangan menyalakan satu bintang.',n:'Journey Logs',t:'Journey Logs',r:'Proyek pribadi',d:'Des 2026',k:['Backend','Web'],l:['Jurnal pribadi yang bentuknya langit malam','89 rasi untuk dijelajahi dan diisi cerita'],s:'Laravel, JavaScript, SQLite, FrankenPHP'},
-{a:'sb3',h:'Proyek Scratch dinilai otomatis, langsung di browser.',n:'SB3 Host',t:'SB3 Host',r:'Open source, bersama Leskoding',d:'Okt 2026',k:['Web'],l:['Editor Scratch yang siap ditanam di platform belajar','Proyek siswa dijalankan, diperiksa, lalu diberi skor'],s:'TypeScript, Vite, Scratch',u:'Leskoding-Engineering/sb3-host'}];
+{a:'les',c:'#cf3a3c',v:[['Terbit dalam hitungan menit','Admin menekan Publish, lalu situs web memperbarui isinya sendiri dalam 1–2 menit.'],['Kuis penentu minat','Tiga langkah untuk menyarankan jalur Roblox, Scratch, atau Web Development.'],['Gim di halaman depan','Bug Smasher bisa dimainkan langsung di situs, dan yang menang diajak mencoba kelas gratis.'],['Dua bahasa','Indonesia dan Inggris berganti seketika, tanpa memuat ulang halaman.']],go:['Lihat kelasnya dari dekat','Kenali sekolah coding dan robotik di Bali untuk anak 6–17 tahun, tempat platform ini bekerja.','Kunjungi Leskoding','https://leskodingedu.com'],h:'Satu platform untuk menjalankan sekolah coding.',n:'Leskoding',t:'Platform Leskoding Edutech & Community',r:'Tech Founder',d:'Feb 2025 – sekarang',k:['Backend','Web','AI','Cloud'],l:['Absensi, invoice, gaji tutor, kurikulum, dan laporan keuangan dalam satu panel','Portal siswa yang terasa seperti game, lengkap dengan peta, arena, dan leaderboard','Situs web yang kontennya berganti tanpa menyentuh kode'],ai:[['Catatan jadi laporan','Catatan tutor berubah menjadi laporan perkembangan dan saran untuk orang tua. Nama siswa disamarkan sebelum sampai ke AI.'],['Tantangan baru, terjadwal','AI meracik tantangan Scratch lengkap dengan rubrik nilainya. Hasilnya masuk sebagai draf untuk ditinjau.'],['Angka jadi arah','Laporan keuangan dan operasional diringkas menjadi apa yang berubah, apa yang penting, dan apa langkah berikutnya.']],s:'Laravel, Filament, Next.js, OpenAI API, Docker'},
+{a:'prax',c:'#a3265c',v:[['Lima belas skenario','Lima peran, dari staf hotel di Tokyo, pelayan maid café di Akihabara, sampai pemandu wisata di Kyoto.'],['Suara dari server sendiri','Kalau suara VOICEVOX belum keluar dalam 2,5 detik, suara browser mengambil alih supaya cerita tidak terhenti.'],['Kosakata yang ikut tumbuh','Kata dan tata bahasa yang pernah dipakai pemain tercatat di halaman My Japanese.'],['Satu berkas program','Server, halaman, dan semua gambarnya dibungkus dalam satu binary Go.']],go:['Ceritanya menunggu suaramu','Bicara atau ketik dalam bahasa Jepang, lalu lihat ke mana ceritanya berbelok. Cukup daftar dengan email.','Main Praxia sekarang','https://praxia.ajipandean.com'],h:'Bicara bahasa Jepang, lalu lihat ceritanya berubah.',n:'Praxia',t:'Praxia',r:'Proyek pribadi',d:'Des 2026',k:['Backend','Web','AI','Cloud'],l:['Visual novel yang dimainkan dengan suaramu sendiri','Setiap kalimat bisa membelokkan arah cerita','Biaya AI terkendali lewat batas pemakaian harian'],ai:[['Game Master yang menyimak','AI menilai bunyi, bentuk, dan makna setiap ucapan, lalu server menjaga aturan mainnya.'],['Tokoh yang hidup','Setiap tokoh membalas sesuai peran dan emosinya, dengan suara sintetis dari VOICEVOX.'],['Diuji, bukan ditebak','81 dari 90 penilaian model sepenuhnya tepat dalam uji Desember 2026.']],s:'Go, OpenAI API, VOICEVOX, SQLite, Docker'},
+{a:'kuru',c:'#dd6a3c',v:[['Setiap goresan dinilai','Tulisan pemain dicocokkan dengan urutan goresannya, lalu tiap piring diberi nilai 優, 良, atau 可.'],['Kamus tanpa AI','Cukup ketik satu kanji. Arti, bacaan, dan goresannya terisi dari kamus bawaan.'],['Sambung kata','Mode shiritori, dengan skor yang dihitung ulang di server.'],['Panel admin','Pemain, sesi, pembelian, dan isi pelajaran dikelola dari satu tempat.']],h:'Gambar kanjinya, ambil sushinya.',n:'Kurukuru',t:'Kurukuru Kanji',r:'Proyek pribadi',d:'Nov 2026',k:['Backend','Mobile','Web','Cloud'],l:['Belajar kanji JLPT di atas ban sushi yang terus berputar','2.211 kanji dan 17.135 kata di kamus bawaannya','Setiap pembelian Google Play diverifikasi server'],s:'Flutter, Go, PostgreSQL, Docker'},
+{a:'star',c:'#69204f',v:[['Langit yang sebenarnya','88 rasi resmi IAU, ditambah gugus Pleiades.'],['Satu langit, satu kamera','Dari dekat ke satu rasi, sampai seluruh langit terlihat sebagai bola.'],['41 tonggak perjalanan','Kenangan bisa ditandai sebagai salah satu tonggak petualangan.'],['Satu container','Aplikasi, server web, dan database berjalan bersama dalam satu container Docker.']],h:'Setiap kenangan menyalakan satu bintang.',n:'Journey Logs',t:'Journey Logs',r:'Proyek pribadi',d:'Des 2026',k:['Backend','Web'],l:['Jurnal pribadi yang bentuknya langit malam','89 rasi untuk dijelajahi dan diisi cerita'],s:'Laravel, JavaScript, SQLite, FrankenPHP'},
+{a:'sb3',c:'#c2415a',v:[['Cukup satu iframe','Platform lain berbicara dengan editor lewat pesan JSON, tanpa menyentuh kode editornya.'],['Dinilai dengan dijalankan','Blok di dalam proyek diperiksa, lalu proyeknya dijalankan untuk melihat perilakunya.'],['Tersimpan di browser','Pekerjaan siswa disimpan per proyek, di browser mereka sendiri.'],['Kode terbuka','SB3 Host berlisensi AGPL-3.0, dan protokolnya MIT.']],h:'Proyek Scratch dinilai otomatis, langsung di browser.',n:'SB3 Host',t:'SB3 Host',r:'Open source, bersama Leskoding',d:'Okt 2026',k:['Web'],l:['Editor Scratch yang siap ditanam di platform belajar','Proyek siswa dijalankan, diperiksa, lalu diberi skor'],s:'TypeScript, Vite, Scratch',u:'Leskoding-Engineering/sb3-host'}];
 const old=[
 {t:'G-One Prehospital System',r:'Leader dan full-stack developer',d:'Jul – Des 2021',k:['Backend','Web','Mobile','Cloud','Memimpin tim'],l:'Memimpin alur kerja tim, membangun aplikasi mobile, web, dan REST API, serta mengelola infrastruktur cloud.',s:'Flutter, Vue.js, Go, GCP'},
 {t:'Food Ordering System',r:'Full-stack developer',d:'Feb – Mar 2022',k:['Backend','Web'],l:'Menerapkan desain menjadi antarmuka yang presisi dan membangun REST API pemesanan.',s:'Laravel, Blade'},
@@ -203,14 +239,14 @@ const old=[
 {t:'Turangga Cellular Management System',r:'UI/UX dan frontend developer',d:'Jan – Apr 2020',k:['Web','UI/UX'],l:'Merancang mockup dan prototipe interaktif, lalu membangun frontend.',s:'Figma, Vue.js'},
 {t:'Automatic Inspection Gate',r:'Backend developer',d:'Mar – Jun 2019',k:['Backend','Cloud'],l:'Merancang arsitektur sistem, REST API, dan lingkungan cloud.',s:'Node.js, Express, GCP'}];
 const link=u=>u?`<p><a href="${gh+u}">Buka di GitHub</a></p>`:'';
-$('work').innerHTML=now.map((p,i)=>`<article id="p-${p.a}" tabindex="-1"><div class="art"><svg viewBox="0 0 640 360" role="img" aria-label="Ilustrasi ${p.t}">${art[p.a]}</svg></div><div class="txt"><h3>${p.t}</h3><p class="tag">${p.h}</p><p class="when">${p.r}, ${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tech">${p.s}</p>${link(p.u)}</div>${p.go?`<div class="play"><div><h4>${p.go[0]}</h4><p>${p.go[1]}</p></div><a class="btn" href="${p.go[3]}" target="_blank" rel="noopener">${p.go[2]}</a></div>`:''}${p.ai?`<div class="ai"><h4>${p.a=='les'?'AI di balik layar kelas':'AI yang memimpin cerita'}</h4><ul>${p.ai.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join('')}</ul></div>`:''}</article>`).join('');
+$('work').innerHTML=now.map((p,i)=>`<article id="p-${p.a}" tabindex="-1"><div class="art"><svg viewBox="0 0 640 360" role="img" aria-label="Ilustrasi ${p.t}">${art[p.a]}</svg></div><div class="txt"><h3>${p.t}</h3><p class="tag">${p.h}</p><p class="when">${p.r}, ${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tech">${p.s}</p>${link(p.u)}<p><button class="btn alt" data-visit="${i}">Kunjungi planet</button></p></div>${p.go?`<div class="play"><div><h4>${p.go[0]}</h4><p>${p.go[1]}</p></div><a class="btn" href="${p.go[3]}" target="_blank" rel="noopener">${p.go[2]}</a></div>`:''}${p.ai?`<div class="ai"><h4>${p.a=='les'?'AI di balik layar kelas':'AI yang memimpin cerita'}</h4><ul>${p.ai.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join('')}</ul></div>`:''}</article>`).join('');
 $('rows').innerHTML=old.map(p=>`<article><div><b>${p.t}</b><p class="when">${p.r}, ${p.d}</p></div><div><p>${p.l}</p></div><p class="tech">${p.s}</p></article>`).join('');
 $('skills').innerHTML=[['Backend','Fondasi rapi untuk produk yang akan tumbuh.',['Go','PHP dan Laravel','Node.js dan Express','PostgreSQL, MySQL, SQLite']],['Web','Desain yang tetap presisi setelah jadi kode.',['TypeScript, JavaScript','Next.js','Vue.js','Tailwind CSS, Figma']],['Mobile','Sekali tulis, jalan lintas platform.',['Flutter','React Native']],['Cloud dan AI','Siap rilis, dengan AI di tempat yang tepat.',['Google Cloud Platform','Docker, Caddy','OpenAI API','Git, GitHub']]].map(([h,p,l])=>`<div><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 
 const cards=[...$('work').children,...$('rows').children],all=[...now,...old];
 $('chips').innerHTML=['Semua','Backend','Web','Mobile','Cloud','AI','UI/UX','Memimpin tim'].map(t=>`<button>${t}</button>`).join('');
-const pick=t=>{let n=0;cards.forEach((e,i)=>{e.hidden=t!='Semua'&&!all[i].k.includes(t);n+=!e.hidden});$('old').hidden=!cards.slice(now.length).some(e=>!e.hidden);for(const b of $('chips').children)b.setAttribute('aria-pressed',b.textContent==t);$('count').textContent=t=='Semua'?`Menampilkan semua ${n} proyek`:`${n} proyek untuk ${t}`};
+const pick=t=>{let n=0;cards.forEach((e,i)=>{e.hidden=t!='Semua'&&!all[i].k.includes(t);n+=!e.hidden});$('old').hidden=!cards.slice(now.length).some(e=>!e.hidden);for(const b of $('chips').children)b.setAttribute('aria-pressed',b.textContent==t);$('count').textContent=t=='Semua'?`Menampilkan semua ${n} proyek`:`${n} proyek untuk ${t}`;window.ScrollTrigger?.refresh()};
 const ease='cubic-bezier(.2,.8,.2,1)';
 const glide=t=>{if(still)return pick(t);const was=cards.map(c=>c.hidden?null:c.getBoundingClientRect());pick(t);cards.forEach((c,i)=>{if(c.hidden)return;const r=c.getBoundingClientRect(),w=was[i];c.animate(w?[{transform:`translate(${w.x-r.x}px,${w.y-r.y}px)`},{transform:'none'}]:[{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'none'}],{duration:600,easing:ease})})};
 $('chips').onclick=e=>e.target.tagName=='BUTTON'&&glide(e.target.textContent);pick('Semua');
@@ -218,33 +254,26 @@ $('work').onpointermove=e=>{for(const c of $('work').children){const r=c.getBoun
 if(still)document.querySelectorAll('.art svg').forEach(s=>s.pauseAnimations());
 
 // Orbit: garis di belakang inti, inti partikel, dan garis di depannya memakai tiga kanvas.
-const orb=$('orb'),B=$('back').getContext('2d'),F=$('front').getContext('2d'),C=$('core').getContext('2d');
+const orb=$('orb'),B=$('back').getContext('2d'),F=$('front').getContext('2d'),C=$('core').getContext('2d');let globe=null,wait3=!still&&!navigator.connection?.saveData,lit=still?1:0,trip=false;
 const rings=[{r:1,tilt:.34,roll:-.3},{r:.86,tilt:.4,roll:.32},{r:.7,tilt:.2,roll:-.06}];
-// Klik nama di orbit: planet utama terbang dan berubah menjadi planet proyek itu.
-const glow=c=>{c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')};
-const fly=c=>{if(still||!document.startViewTransition){c.scrollIntoView({behavior:still?'auto':'smooth'});return glow(c)}
-const arts=[...document.querySelectorAll('.art')],clear=()=>{$('core').style.viewTransitionName='';for(const a of arts)a.style.viewTransitionName=''};
-clear();$('core').style.viewTransitionName='planet';
-const v=document.startViewTransition(()=>{clear();c.querySelector('.art').style.viewTransitionName='planet';c.scrollIntoView({behavior:'instant'})});
-v.ready.catch(()=>{});v.finished.then(()=>{clear();glow(c)},clear)};
-const nodes=now.map((p,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${p.n}</span>`;b.setAttribute('aria-label','Buka '+p.t);b.onclick=e=>{if(e.detail&&moved>6)return;pick('Semua');const c=$('p-'+p.a);c.focus({preventScroll:true});fly(c)};orb.append(b);return{b,ring:i%2,a:i*2*Math.PI/5+.5}});
+const nodes=now.map((p,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${p.n}</span>`;b.setAttribute('aria-label','Kunjungi planet '+p.t);b.onclick=e=>{if(e.detail&&moved>6)return;visit(i,b)};orb.append(b);return{b,ring:i%2,a:i*2*Math.PI/5+.5}});
 const dust=Array.from({length:90},(_,i)=>[(i*.61803)%1,(i*.75488)%1,.4+i%4*.35]);
 let grow=still?1:.55,vel=.00016,moveAt=0,born=0,spin=0,turn=0,lean=0,moved=0,drag=null,W=0,H=0,seen=true,last=0;
 const at=(g,a)=>{const R=Math.min(W*.48,370)*g.r*grow,x=R*Math.cos(a),y=R*Math.sin(a)*(g.tilt+lean),c=Math.cos(g.roll),s=Math.sin(g.roll);return[W/2+x*c-y*s,H*.53+x*s+y*c,Math.sin(a)]};
 // Titik di "daratan" lebih terang dan besar, sehingga rotasi planet terlihat.
 const dots=Array.from({length:3400},(_,i)=>{const y=1-2*(i+.5)/3400,r=Math.sqrt(1-y*y),a=i*2.39996,x=r*Math.cos(a),z=r*Math.sin(a);return[x,y,z,Math.sin(2.7*x+1.3*y)*Math.cos(2.4*z-.8*x)+.55*Math.sin(5.1*y+3.7*z)*Math.cos(4.6*x-1.9*y)+.3*Math.sin(9*x+7*z)*Math.cos(8*y-5*x)>.06]});
-const core=()=>{const R=Math.min(W*.3,H*.29)*grow,X=W/2,Y=H*.53,g=C.createRadialGradient(X-R*.35,Y-R*.4,0,X,Y,R*1.06);g.addColorStop(0,'#d8453f');g.addColorStop(.5,'#7a1626');g.addColorStop(1,'#2a0813');
-const h=C.createRadialGradient(X-R*.16,Y-R*.18,R*.8,X-R*.16,Y-R*.18,R*1.22);h.addColorStop(0,'#ff8a7666');h.addColorStop(1,'#ff8a7600');C.globalAlpha=1;C.fillStyle=h;C.fillRect(0,0,W,H);C.fillStyle=g;C.beginPath();C.arc(X,Y,R*.97,0,7);C.fill();
+const core=()=>{if(globe)return globe.draw();C.clearRect(0,0,W,H);const R=Math.min(W*.3,H*.29)*grow,X=W/2,Y=H*.53,g=C.createRadialGradient(X-R*.35,Y-R*.4,0,X,Y,R*1.06);g.addColorStop(0,'#d8453f');g.addColorStop(.5,'#7a1626');g.addColorStop(1,'#2a0813');
+const h=C.createRadialGradient(X-R*.16,Y-R*.18,R*.8,X-R*.16,Y-R*.18,R*1.22);h.addColorStop(0,'#ff8a7666');h.addColorStop(1,'#ff8a7600');C.globalAlpha=lit;C.fillStyle=h;C.fillRect(0,0,W,H);C.beginPath();C.arc(X,Y,R*.98,0,7);C.globalAlpha=1;C.fillStyle='#1f050f';C.fill();C.globalAlpha=lit;C.fillStyle=g;C.fill();if(!lit)return;
 const a=-spin*.8-turn,c=Math.cos(a),s=Math.sin(a),t=.35+lean*2,ct=Math.cos(t),st=Math.sin(t);
 for(const[x,y,z,land]of dots){const w=1+.012*Math.sin(x*5+spin*7)*Math.cos(y*4-spin*5),u=x*c-z*s,v=x*s+z*c,h=y*ct-v*st,d=y*st+v*ct;if(d<-.05)continue;
-const l=Math.max(0,-u*.5-h*.6+d*.62);C.globalAlpha=land?.32+.68*l:.1+.28*l;C.fillStyle=land?l>.6?'#fff':'#ffd0c4':'#ff8a76';const q=land?1.1+1.7*l:.7+.7*l;C.fillRect(X+u*R*w-q/2,Y+h*R*w-q/2,q,q)}};
-const draw=()=>{for(const c of[B,C,F])c.clearRect(0,0,W,H);
+const l=Math.max(0,-u*.5-h*.6+d*.62);C.globalAlpha=lit*(land?.32+.68*l:.1+.28*l);C.fillStyle=land?l>.6?'#fff':'#ffd0c4':'#ff8a76';const q=land?1.1+1.7*l:.7+.7*l;C.fillRect(X+u*R*w-q/2,Y+h*R*w-q/2,q,q)}};
+const draw=()=>{for(const c of[B,F])c.clearRect(0,0,W,H);
 B.fillStyle='#fff';for(const[x,y,r]of dust){B.globalAlpha=.12+r*.3;B.beginPath();B.arc(((x+spin*.02*r)%1+1)%1*W,y*H*.9,r,0,7);B.fill()}
 core();
 rings.forEach((g,k)=>{for(let i=0;i<120;i++){const a=i/120*2*Math.PI,p=at(g,a),q=at(g,a+.054),c=p[2]>0?F:B;c.strokeStyle=k==0?'#ff8a76':'#ffffff';c.globalAlpha=.22+.5*(p[2]+1)/2;c.lineWidth=k==0?1.6:1;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
 for(let j=0;j<7;j++){const p=at(g,spin*(1.6-k*.3)+j*.9+k),c=p[2]>0?F:B;c.globalAlpha=.9;c.fillStyle=j%3?'#fff':'#ff8a76';c.beginPath();c.arc(p[0],p[1],2.4,0,7);c.fill()}});
 for(const n of nodes){const[x,y,z]=at(rings[n.ring],n.a+spin),w=n.b.offsetWidth/2,s=.88+.12*z;n.b.style.transform=`translate(${Math.max(w,Math.min(W-w,x))-w}px,${y-29}px) scale(${s})`;n.b.style.zIndex=z>0?4:1;n.b.style.opacity=.72+.28*z}};
-const size=()=>{W=orb.clientWidth;H=orb.clientHeight;const d=Math.min(devicePixelRatio||1,2);for(const c of[B,C,F]){c.canvas.width=W*d;c.canvas.height=H*d;c.setTransform(d,0,0,d,0,0)}draw()};
+const size=()=>{W=orb.clientWidth;H=orb.clientHeight;const d=Math.min(devicePixelRatio||1,2);globe?.size();for(const c of globe?[B,F]:[B,C,F]){c.canvas.width=W*d;c.canvas.height=H*d;c.setTransform(d,0,0,d,0,0)}draw()};
 const roOrb=new ResizeObserver(size);roOrb.observe(orb);
 const ioOrb=new IntersectionObserver(e=>{seen=e[0].isIntersecting});ioOrb.observe(orb);
 const hold=()=>orb.querySelector('button:hover,button:focus-visible');
@@ -263,7 +292,7 @@ for(const m of list){m.x-=m.v*dt;const y=x=>UP+ry-(ry+m.up)*Math.sqrt(Math.max(0
 for(let i=0;i<28;i++){const a=m.x+m.len*i/28,b=m.x+m.len*(i+1)/28,f=1-i/28;g.globalAlpha=f*f*(.3+.65*m.z);g.strokeStyle=i<8?'#fff':'#ffd0c4';g.lineWidth=(.4+2.2*f)*m.z;g.beginPath();g.moveTo(a,y(a));g.lineTo(b,y(b));g.stroke()}
 g.globalAlpha=.28*m.z;g.fillStyle='#fff';g.beginPath();g.arc(m.x,y(m.x),5*m.z,0,7);g.fill();g.globalAlpha=.35+.65*m.z;g.beginPath();g.arc(m.x,y(m.x),1.9*m.z,0,7);g.fill()}
 k.list=list.filter(m=>m.x+m.len>0)};
-const tick=t=>{const dt=Math.min(t-last,50);last=t;if(seen&&!drag&&!paused){born=Math.min(1,born+dt/1500);grow=.55+.45*(1-(1-born)**4);const h=hold();vel+=((h?0:.00016)-vel)*(1-Math.exp(-dt/(h?140:700)));lean*=Math.exp(-dt/3000);spin+=dt*vel;turn+=dt*.00024;draw()}if(!paused)for(const k of skies)if(k.on)shoot(k,dt);requestAnimationFrame(tick)};
+const tick=t=>{const dt=Math.min(t-last,50);last=t;if(!wait3&&lit<1&&!paused)lit=Math.min(1,lit+dt/2200);if(seen&&!drag&&!paused&&!trip){born=Math.min(1,born+dt/1500);grow=.55+.45*(1-(1-born)**4);const h=hold();vel+=((h?0:.00016)-vel)*(1-Math.exp(-dt/(h?140:700)));lean*=Math.exp(-dt/3000);spin+=dt*vel;turn+=dt*.00024;draw()}if(!paused&&!trip)for(const k of skies)if(k.on)shoot(k,dt);requestAnimationFrame(tick)};
 if(!still)requestAnimationFrame(tick);
 orb.onpointerdown=e=>{vel=0;moveAt=e.timeStamp;drag=[e.clientX,e.clientY,spin,lean];moved=0};
 addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];moved=Math.max(moved,Math.hypot(x,y));const to=drag[2]-x*.006,gap=Math.max(8,e.timeStamp-moveAt);vel=Math.max(-.004,Math.min(.004,(to-spin)/gap));moveAt=e.timeStamp;spin=to;lean=Math.max(-.14,Math.min(.2,drag[3]+y*.001));draw()});
@@ -279,6 +308,83 @@ const ioNum=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersectin
 document.querySelectorAll('.facts b').forEach(b=>ioNum.observe(b))}
 const tabs=[...document.querySelectorAll('nav a[href^="#"]')],near=new Set,ioNav=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?near.add(e.target.id):near.delete(e.target.id);const cur=tabs.filter(a=>near.has(a.hash.slice(1))).pop();for(const a of tabs)a==cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-45% 0px -54% 0px'});
 tabs.forEach(a=>ioNav.observe($(a.hash.slice(1))));
+
+// Gulir sebagai kendali kamera. Tanpa GSAP atau dengan gerakan dikurangi, semuanya langsung tampil utuh.
+addEventListener('DOMContentLoaded',()=>{if(still||!window.gsap||!window.ScrollTrigger)return;
+gsap.registerPlugin(ScrollTrigger);const hero=document.querySelector('.hero'),mm=gsap.matchMedia();
+mm.add('(min-width:681px)',()=>{gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:()=>hero.offsetHeight>innerHeight?'bottom bottom':'top top',endTrigger:'#proyek',end:'top+=110 top',pin:true,pinSpacing:false,scrub:.5,invalidateOnRefresh:true}})
+.to('.say',{opacity:0,y:-90,duration:.32},0).to('#orb button span,#pause',{opacity:0,duration:.2},0)
+.to(orb,{scale:2.7,x:()=>innerWidth/2-orb.offsetLeft-orb.offsetWidth/2,transformOrigin:'50% 53%',duration:1,ease:'sine.out'},0).to(orb,{opacity:.26,duration:.28},.12)});
+mm.add('(max-width:680px)',()=>{gsap.to(orb,{scale:1.35,transformOrigin:'50% 53%',ease:'none',scrollTrigger:{trigger:orb,start:'top 45%',end:'bottom top',scrub:.5}})});
+const story=id=>gsap.timeline({defaults:{ease:'power2.out',duration:1},scrollTrigger:{trigger:id,start:'top 52%',end:'top 120px',scrub:.6}}),draw={strokeDashoffset:1};
+story('#p-les').from('#p-les .lapis',{y:i=>[-72,0,72][i]}).from('#p-les .lapis text',{opacity:0},.5).from('#p-les .tali',{opacity:0},.8);
+story('#p-prax').from('#p-prax .cabang',draw).from('#p-prax .pilih',{opacity:0,x:-46,stagger:.2},.6);
+story('#p-star').from('#p-star .rasi',{...draw,stagger:.25});
+story('#p-sb3').from('#p-sb3 .blok',{opacity:0,x:-60,stagger:.3}).from('#p-sb3 .cek',{opacity:0}).from('#p-sb3 .skor',draw,'<');
+document.fonts.ready.then(()=>ScrollTrigger.refresh())});
+
+// Planet 3D. Kalau Three.js gagal atau terlalu lama, versi 2D tetap dipakai.
+const noise=`uniform vec3 benih;uniform float kabut;float ladang(vec3 p){p.y=-p.y;p+=benih;return sin(2.7*p.x+1.3*p.y)*cos(2.4*p.z-.8*p.x)+.55*sin(5.1*p.y+3.7*p.z)*cos(4.6*p.x-1.9*p.y)+.3*sin(9.*p.x+7.*p.z)*cos(8.*p.y-5.*p.x);}
+float acak(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float derau(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(acak(i),acak(i+vec3(1,0,0)),f.x),mix(acak(i+vec3(0,1,0)),acak(i+vec3(1,1,0)),f.x),f.y),mix(mix(acak(i+vec3(0,0,1)),acak(i+vec3(1,0,1)),f.x),mix(acak(i+vec3(0,1,1)),acak(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float darat(vec3 p){return smoothstep(-.04,.2,ladang(p)+.5*(derau(p*6.)-.5)+.22*(derau(p*15.)-.5));}
+float tinggi(vec3 p){float g=1.-abs(2.*derau(p*9.+2.*derau(p*5.))-1.),k=1.-abs(2.*derau(p*23.)-1.);return darat(p)*(.3+.34*g*g+.2*k*k*g+.12*derau(p*48.)+kabut*(.05*derau(p*120.)+.03*derau(p*260.)));}`;
+// Warna: laut malam, laut siang, tanah malam, tanah siang, puncak, udara.
+const ronaUtama=[[.12,.02,.06],[.43,.06,.12],[.17,.03,.08],[.66,.16,.18],[1,.6,.49],[1,.5,.42]];
+const ronaDari=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),m=(k,t)=>c.map((v,i)=>v*k*(1-t)+[1,.8,.72][i]*t);return[m(.16,0),m(.5,0),m(.22,0),m(.85,.05),m(1,.55),m(1,.35)]};
+const buatPlanet=(T,seg,gunung,titik)=>{const u={sun:{value:new T.Vector3(-.2,.35,-1)},benih:{value:new T.Vector3},rona:{value:ronaUtama.map(c=>new T.Vector3(...c))},px:{value:1},fajar:{value:0},kabut:{value:0},gunung:{value:gunung}};
+const mat=(vertexShader,fragmentShader,o)=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:u,...o}),ball=new T.Group;
+ball.add(new T.Mesh(new T.SphereGeometry(1,seg,Math.round(seg*.68)),mat(noise+`uniform float gunung;varying vec3 p,n,w;void main(){p=position;n=normalize(mat3(modelMatrix)*normal);vec4 q=modelMatrix*vec4(position*(1.-gunung+gunung*tinggi(position)),1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
+noise+`uniform vec3 sun,rona[6];uniform mat4 modelMatrix;varying vec3 p,n,w;void main(){vec3 q=normalize(p),a=normalize(cross(q,vec3(.01,1.,.02))),b=cross(q,a);float h=tinggi(q),d=darat(q),e=.005;
+vec3 g=(a*(tinggi(q+a*e)-h)+b*(tinggi(q+b*e)-h))/e,M=normalize(n),N=normalize(M-.062*mat3(modelMatrix)*g/length(modelMatrix[0].xyz)),L=normalize(sun),V=isOrthographic?vec3(0,0,1):normalize(cameraPosition-w);
+float l=smoothstep(-.12,1.,dot(N,L)),r=pow(1.-max(dot(M,V),0.),3.);
+vec3 laut=mix(rona[0],rona[1],l)+rona[5]*pow(max(dot(normalize(L+V),M),0.),9.)*.2*l;
+vec3 tanah=mix(rona[2],mix(rona[3],rona[4],smoothstep(.36,.86,h)),l);
+vec3 c=mix(laut,tanah,d)+rona[5]*r*.75*max(dot(M,L),0.)*(1.-kabut);
+gl_FragColor=vec4(mix(c,rona[1]*1.15,kabut*smoothstep(.12,.62,distance(cameraPosition,w))*.8),1.);}`)));
+// Titik cahaya di daratan: putih di sisi siang, seperti lampu kota di sisi malam.
+const spot=[];for(let i=0;i<titik;i++){const y=1-2*(i+.5)/titik,r=Math.sqrt(1-y*y),a=i*2.39996;spot.push(r*Math.cos(a),y,r*Math.sin(a))}
+const lamp=new T.BufferGeometry;lamp.setAttribute('position',new T.Float32BufferAttribute(spot,3));
+ball.add(new T.Points(lamp,mat(noise+`uniform vec3 sun;uniform float px,fajar,gunung;varying float l,f;void main(){vec4 q=modelMatrix*vec4(position*(1.004-gunung+gunung*tinggi(position)),1.);vec3 n=normalize(mat3(modelMatrix)*position),V=isOrthographic?vec3(0,0,1):normalize(cameraPosition-q.xyz);l=dot(n,normalize(sun));f=smoothstep(.14,.5,dot(n,V))*step(.5,darat(position))*fajar;float k=fract(sin(dot(position,vec3(91.7,47.3,63.1)))*4375.5);if(l<.05&&k<.45)f=0.;gl_Position=projectionMatrix*viewMatrix*q;gl_PointSize=px*(l<.05?1.5+1.3*k:1.3+1.5*l);}`,
+`varying float l,f;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(1.,.68,.46),vec3(1.,.95,.92),smoothstep(0.,.5,l)),f*smoothstep(.5,.28,d)*mix(.85,.3+.6*max(l,0.),smoothstep(-.1,.2,l)));}`,{transparent:true,depthWrite:false})));
+return{ball,u,mat}};
+const lib=()=>navigator.connection?.saveData?Promise.reject():import('three'),halus=k=>k*k*(3-2*k);
+const build3d=async()=>{const T=await lib();if(!wait3&&!still)return;const cv=$('core').cloneNode();
+const gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,failIfMajorPerformanceCaveat:true}),scene=new T.Scene,cam=new T.OrthographicCamera(-1,1,1,-1,-3000,3000),{ball,u,mat}=buatPlanet(T,160,.03,9000),malam=u.sun.value.clone(),aim=new T.Vector3(-.5,.6,.62),siang=aim.clone();
+const air=new T.Mesh(new T.PlaneGeometry(3.2,3.2),mat(`varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+`uniform vec3 sun;uniform float fajar;varying vec2 u;void main(){float d=length(u),s=dot(u/d,normalize(sun.xy))*.5+.5;gl_FragColor=vec4(1.,.54,.46,fajar*smoothstep(1.55,.95,d)*smoothstep(1.55,.95,d)*(.06+.62*s*s));}`,{transparent:true,depthWrite:false}));air.renderOrder=-1;scene.add(air,ball);
+const g3={size(){const d=Math.min((devicePixelRatio||1)*1.5,2);u.px.value=d;gl.setPixelRatio(d);gl.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix()},
+draw(){const R=Math.min(W*.3,H*.29)*grow;for(const o of[ball,air]){o.scale.setScalar(R);o.position.y=-.03*H}air.position.z=-R*1.2;ball.rotation.set(-.35-lean*2,spin*.8+turn,0);siang.lerp(aim,.06);u.fajar.value=halus(lit);u.sun.value.lerpVectors(malam,siang,halus(lit));gl.render(scene,cam)}};
+g3.size();g3.draw();$('core').replaceWith(cv);globe=g3;wait3=false;draw();
+// Matahari sedikit mengikuti tetikus, sehingga bayangan di pegunungan ikut bergeser.
+orb.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||still)return;const r=orb.getBoundingClientRect();aim.set((e.clientX-r.x)/r.width*1.5-.95,1.05-(e.clientY-r.y)/r.height*1.1,.62)});orb.addEventListener('pointerleave',()=>aim.set(-.5,.6,.62))};
+if(!navigator.connection?.saveData){build3d().catch(()=>{wait3=false});setTimeout(()=>{wait3=false},4000)}
+
+// Kunjungan ke planet proyek: kamera mendekat, menembus atmosfer, lalu terbang rendah di atas permukaan.
+let ship=null,load=null,from=null,step=0;const dlg=$('visit'),isi=dlg.querySelector('.isi');
+const buildShip=async()=>{const T=await lib(),cv=dlg.querySelector('canvas'),gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,failIfMajorPerformanceCaveat:true}),scene=new T.Scene,cam=new T.PerspectiveCamera(50,1,.01,60),{ball,u}=buatPlanet(T,innerWidth<700?220:340,.055,16000);
+const st=[];for(let i=0;i<900;i++){const v=new T.Vector3().randomDirection().multiplyScalar(5+Math.random()*22);st.push(v.x,v.y,v.z)}const sg=new T.BufferGeometry;sg.setAttribute('position',new T.Float32BufferAttribute(st,3));const sm=new T.PointsMaterial({color:'#ffe3dc',size:1.8,sizeAttenuation:false,transparent:true});scene.add(ball,new T.Points(sg,sm));
+const far=new T.Vector3(-.5,.6,.62),low=new T.Vector3(-.6,.5,-.62),X=new T.Vector3(1,0,0),Y=new T.Vector3,Z=new T.Vector3,m=new T.Matrix4;let q=Math.min(devicePixelRatio||1,1.5),slow=0;
+return{t:0,ox:0,oy:0,paint(p,i){u.rona.value=ronaDari(p.c).map(c=>new T.Vector3(...c));u.benih.value.set(i*1.7+.6,i*.9,i*2.3)},
+draw(dt){const w=innerWidth,h=innerHeight,t=this.t,k=halus(Math.min(1,t/.84)),b=halus(Math.max(0,(t-.56)/.44));
+if(dt>26&&++slow>20&&q>.6){q*=.8;slow=0}if(cv.width!=Math.floor(w*q)||cv.height!=Math.floor(h*q)){gl.setPixelRatio(q);gl.setSize(w,h,false)}u.px.value=q*(1+1.2*b);
+const r=Math.exp(Math.log(26)*(1-k)+Math.log(1.17)*k),el=.45+(Math.PI/2-.45)*k,be=Math.PI/2*(1-b)+.38*b,s=Math.sin(el),c=Math.cos(el),sb=Math.sin(be),cb=Math.cos(be);
+cam.position.set(0,r*s,r*c);Y.set(0,c*sb+s*cb,-s*sb+c*cb);Z.set(0,-(c*cb-s*sb),s*cb+c*sb);cam.quaternion.setFromRotationMatrix(m.makeBasis(X,Y,Z));
+cam.aspect=w/h;const o=(1-k)**3;cam.setViewOffset(w,h,-this.ox*o,-this.oy*o,w,h);
+if(!still&&!paused)ball.rotation.x+=dt*.000022;u.sun.value.lerpVectors(far,low,b);u.fajar.value=1;u.kabut.value=b;sm.opacity=1-.75*b;dlg.style.setProperty('--sky',b);gl.render(scene,cam)}}};
+const fill=i=>{const p=now[i],n=now[(i+1)%now.length];dlg.style.setProperty('--p',p.c);$('vdata').innerHTML=`<div class="kepala"><p class="when">${p.r}, ${p.d}</p><h2 id="vjudul">${p.t}</h2><p class="tag">${p.h}</p><p>${p.s}</p><div class="row">${p.go?`<a class="btn" href="${p.go[3]}" target="_blank" rel="noopener">${p.go[2]}</a>`:p.u?`<a class="btn" href="${gh+p.u}" target="_blank" rel="noopener">Buka di GitHub</a>`:''}<button class="btn alt" id="lanjut">Lanjut ke ${n.n}</button></div></div><ul>${p.v.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join('')}</ul>`;$('lanjut').onclick=()=>hop((i+1)%now.length);isi.scrollTop=0;ship?.paint(p,i)};
+const bits=()=>[...dlg.querySelectorAll('.kepala>*,#vdata li')];
+const show=()=>{if(!still)isi.animate([{opacity:0},{opacity:1}],600),bits().forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*85,easing:ease,fill:'backwards'}));isi.style.visibility=''};
+const hide=()=>{isi.style.visibility='hidden'};
+// Gerakkan kamera dari posisi sekarang ke tujuan; perintah baru membatalkan yang lama.
+const sail=(to,ms)=>new Promise(done=>{const me=++step,a=ship.t,t0=performance.now();let l=t0,ok=false;const f=t=>{if(me!=step||!dlg.open)return;const k=still?1:Math.min(1,Math.max(0,(t-t0)/ms));if(!ok)ship.t=a+(to-a)*k;ship.draw(Math.min(t-l,60));l=t;if(k==1&&!ok){ok=true;done()}if(!still)requestAnimationFrame(f)};f(t0)});
+const visit=async(i,el)=>{if(dlg.open)return;from=el;trip=true;hide();fill(i);dlg.style.setProperty('--sky',0);dlg.showModal();$('pulang').focus({preventScroll:true});dlg.animate([{opacity:0},{opacity:1}],{duration:still?0:450});
+try{ship=await Promise.race([load||=buildShip(),new Promise((_,no)=>setTimeout(no,3000))])}catch{ship=null}if(!dlg.open)return;if(!ship){dlg.style.setProperty('--sky',1);return show()}
+const r=el.getBoundingClientRect();ship.ox=r.x+r.width/2-innerWidth/2;ship.oy=r.y+r.height/2-innerHeight/2;ship.paint(now[i],i);ship.t=still?1:0;ship.draw(0);await new Promise(requestAnimationFrame);await sail(1,still?1:2900);show()};
+const hop=async i=>{hide();$('pulang').focus({preventScroll:true});if(ship&&!still){await sail(.42,900);fill(i);await sail(1,1500)}else{fill(i);if(ship)await sail(1,1)}show()};
+const leave=async()=>{hide();if(ship&&!still&&ship.t>.1){sail(0,1100);await dlg.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:1050,fill:'none'}).finished}dlg.close()};
+$('pulang').onclick=leave;dlg.oncancel=e=>{e.preventDefault();leave()};dlg.onclose=()=>{step++;trip=false;from?.focus({preventScroll:true})};
+$('work').addEventListener('click',e=>{const b=e.target.closest('[data-visit]');if(b)visit(+b.dataset.visit,b)});
 
 let timer;const say=m=>{$('note').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('note').textContent='',4500)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('ajipandean@outlook.com');say('Email disalin')}catch{say('Salin manual: ajipandean@outlook.com')}};
