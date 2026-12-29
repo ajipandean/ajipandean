@@ -325,19 +325,29 @@ const tabs=[...document.querySelectorAll('nav a[href^="#"]')],near=new Set,ioNav
 tabs.forEach(a=>ioNav.observe($(a.hash.slice(1))));
 
 // Planet 3D. Kalau Three.js gagal, planet CSS yang dipakai.
-const noise=`uniform float kabut;float ladang(vec3 p){p.y=-p.y;return sin(2.7*p.x+1.3*p.y)*cos(2.4*p.z-.8*p.x)+.55*sin(5.1*p.y+3.7*p.z)*cos(4.6*p.x-1.9*p.y)+.3*sin(9.*p.x+7.*p.z)*cos(8.*p.y-5.*p.x);}
+const noise=`float ladang(vec3 p){p.y=-p.y;return sin(2.7*p.x+1.3*p.y)*cos(2.4*p.z-.8*p.x)+.55*sin(5.1*p.y+3.7*p.z)*cos(4.6*p.x-1.9*p.y)+.3*sin(9.*p.x+7.*p.z)*cos(8.*p.y-5.*p.x);}
 float acak(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float derau(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(acak(i),acak(i+vec3(1,0,0)),f.x),mix(acak(i+vec3(0,1,0)),acak(i+vec3(1,1,0)),f.x),f.y),mix(mix(acak(i+vec3(0,0,1)),acak(i+vec3(1,0,1)),f.x),mix(acak(i+vec3(0,1,1)),acak(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float darat(vec3 p){return smoothstep(-.04,.2,ladang(p)+.5*(derau(p*6.)-.5)+.22*(derau(p*15.)-.5));}
-float tinggi(vec3 p){float g=1.-abs(2.*derau(p*9.+2.*derau(p*5.))-1.),k=1.-abs(2.*derau(p*23.)-1.);return darat(p)*(.3+.34*g*g+.2*k*k*g+.12*derau(p*48.)+kabut*(.05*derau(p*120.)+.03*derau(p*260.)));}`;
+float tinggi(vec3 p){float g=1.-abs(2.*derau(p*9.+2.*derau(p*5.))-1.),k=1.-abs(2.*derau(p*23.)-1.);return darat(p)*(.3+.34*g*g+.2*k*k*g+.12*derau(p*48.));}`;
+// Bentuk medan tidak pernah berubah, jadi dihitung sekali ke cubemap: tinggi, daratan, dan kemiringan. Hanya butiran halus dekat permukaan yang dihitung langsung.
+const medan=noise.slice(noise.indexOf('float acak'),noise.indexOf('float darat'))+`uniform samplerCube medan;uniform float kabut;float butir(vec3 p){return kabut*(.05*derau(p*120.)+.03*derau(p*260.));}`;
+const sumbu='vec3 q=normalize(p),a=normalize(cross(q,vec3(.01,1.,.02))),b=cross(q,a);float e=.005;';
+const panggang=async(T,gl,ukuran)=>{if(!gl.extensions.has('EXT_color_buffer_float')&&!gl.extensions.has('EXT_color_buffer_half_float'))throw 0;
+const rt=new T.WebGLCubeRenderTarget(ukuran,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,depthBuffer:false}),sisi={value:0},m=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:{sisi},depthTest:false,vertexShader:`varying vec2 u;void main(){u=position.xy;gl_Position=vec4(u,0.,1.);}`,
+fragmentShader:noise+`uniform int sisi;varying vec2 u;void main(){float s=u.x,t=u.y;vec3 p=sisi==0?vec3(1.,-t,-s):sisi==1?vec3(-1.,-t,s):sisi==2?vec3(s,1.,t):sisi==3?vec3(s,-1.,-t):sisi==4?vec3(s,-t,1.):vec3(-s,-t,-1.);${sumbu}float h=tinggi(q);gl_FragColor=vec4(h,darat(q),(tinggi(q+a*e)-h)/e,(tinggi(q+b*e)-h)/e);}`})),sc=new T.Scene,c=new T.Camera;m.frustumCulled=false;sc.add(m);await gl.compileAsync(sc,c);
+// Satu sisi per frame supaya halaman tidak tersendat.
+for(let i=0;i<6;i++){sisi.value=i;gl.setRenderTarget(rt,i);gl.render(sc,c);gl.setRenderTarget(null);await new Promise(requestAnimationFrame)}
+m.geometry.dispose();m.material.dispose();return rt.texture};
 // Warna: laut malam, laut siang, tanah malam, tanah siang, puncak, udara.
 const ronaUtama=[[.12,.02,.06],[.43,.06,.12],[.17,.03,.08],[.66,.16,.18],[1,.6,.49],[1,.5,.42]];
 const warna=['#ef4a40','#c62a7a','#f58a45','#8a3096','#e0507a'];
-const buatPlanet=(T,seg,gunung,titik)=>{const u={sun:{value:new T.Vector3(-.2,.35,-1)},lokasi:{value:lokasi.map(v=>new T.Vector3(...v).normalize())},warna:{value:warna.map(c=>new T.Vector3(...[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)))},rona:{value:ronaUtama.map(c=>new T.Vector3(...c))},px:{value:1},fajar:{value:0},kabut:{value:0},nyala:{value:1},gunung:{value:gunung}};
+const buatPlanet=(T,seg,gunung,titik)=>{const u={sun:{value:new T.Vector3(-.2,.35,-1)},lokasi:{value:lokasi.map(v=>new T.Vector3(...v).normalize())},warna:{value:warna.map(c=>new T.Vector3(...[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)))},rona:{value:ronaUtama.map(c=>new T.Vector3(...c))},px:{value:1},fajar:{value:0},kabut:{value:0},medan:{value:null},nyala:{value:1},gunung:{value:gunung}};
 const mat=(vertexShader,fragmentShader,o)=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:u,...o}),ball=new T.Group;
-ball.add(new T.Mesh(new T.SphereGeometry(1,seg,Math.round(seg*.68)),mat(noise+`uniform float gunung;varying vec3 p,n,w;void main(){p=position;n=normalize(mat3(modelMatrix)*normal);vec4 q=modelMatrix*vec4(position*(1.-gunung+gunung*tinggi(position)),1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
-noise+`uniform vec3 sun,rona[6],lokasi[5],warna[5];uniform mat4 modelMatrix;varying vec3 p,n,w;void main(){vec3 q=normalize(p),a=normalize(cross(q,vec3(.01,1.,.02))),b=cross(q,a);float h=tinggi(q),d=darat(q),e=.005;
-vec3 g=(a*(tinggi(q+a*e)-h)+b*(tinggi(q+b*e)-h))/e,M=normalize(n),N=normalize(M-.062*mat3(modelMatrix)*g/length(modelMatrix[0].xyz)),L=normalize(sun),V=normalize(cameraPosition-w);
+ball.add(new T.Mesh(new T.SphereGeometry(1,seg,Math.round(seg*.68)),mat(medan+`uniform float gunung;varying vec3 p,n,w;void main(){p=position;vec4 m=textureLod(medan,p,0.);if(kabut>0.)m.r+=m.g*butir(p);n=normalize(mat3(modelMatrix)*normal);vec4 q=modelMatrix*vec4(position*(1.-gunung+gunung*m.r),1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
+medan+`uniform vec3 sun,rona[6],lokasi[5],warna[5];uniform mat4 modelMatrix;varying vec3 p,n,w;void main(){${sumbu}vec4 m=texture(medan,q);float h=m.r,d=m.g;
+if(kabut>0.){float c=butir(q);h+=d*c;m.ba+=d*vec2(butir(q+a*e)-c,butir(q+b*e)-c)/e;}
+vec3 g=a*m.b+b*m.a,M=normalize(n),N=normalize(M-.062*mat3(modelMatrix)*g/length(modelMatrix[0].xyz)),L=normalize(sun),V=normalize(cameraPosition-w);
 float l=smoothstep(-.12,1.,dot(N,L)),r=pow(1.-max(dot(M,V),0.),3.);
 vec3 laut=mix(rona[0],rona[1],l)+rona[5]*pow(max(dot(normalize(L+V),M),0.),9.)*.2*l;
 vec3 tanah=mix(rona[2],mix(rona[3],rona[4],smoothstep(.36,.86,h)),l);
@@ -349,7 +359,7 @@ gl_FragColor=vec4(mix(c,langit,kabut*smoothstep(.12,.62,distance(cameraPosition,
 // Titik cahaya di daratan: putih di sisi siang, seperti lampu kota di sisi malam.
 const spot=[];for(let i=0;i<titik;i++){const y=1-2*(i+.5)/titik,r=Math.sqrt(1-y*y),a=i*2.39996;spot.push(r*Math.cos(a),y,r*Math.sin(a))}
 const lamp=new T.BufferGeometry;lamp.setAttribute('position',new T.Float32BufferAttribute(spot,3));
-ball.add(new T.Points(lamp,mat(noise+`uniform vec3 sun;uniform float px,fajar,gunung;varying float l,f;void main(){vec4 q=modelMatrix*vec4(position*(1.004-gunung+gunung*tinggi(position)),1.);vec3 n=normalize(mat3(modelMatrix)*position),V=normalize(cameraPosition-q.xyz);l=dot(n,normalize(sun));f=smoothstep(.14,.5,dot(n,V))*step(.5,darat(position))*fajar;float k=fract(sin(dot(position,vec3(91.7,47.3,63.1)))*4375.5);if(l<.05&&k<.45)f=0.;gl_Position=projectionMatrix*viewMatrix*q;gl_PointSize=px*(l<.05?1.5+1.3*k:1.3+1.5*l);}`,
+ball.add(new T.Points(lamp,mat(`uniform samplerCube medan;uniform vec3 sun;uniform float px,fajar,gunung;varying float l,f;void main(){vec4 m=textureLod(medan,position,0.);vec4 q=modelMatrix*vec4(position*(1.004-gunung+gunung*m.r),1.);vec3 n=normalize(mat3(modelMatrix)*position),V=normalize(cameraPosition-q.xyz);l=dot(n,normalize(sun));f=smoothstep(.14,.5,dot(n,V))*step(.5,m.g)*fajar;float k=fract(sin(dot(position,vec3(91.7,47.3,63.1)))*4375.5);if(l<.05&&k<.45)f=0.;gl_Position=projectionMatrix*viewMatrix*q;gl_PointSize=px*(l<.05?1.5+1.3*k:1.3+1.5*l);}`,
 `varying float l,f;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(1.,.68,.46),vec3(1.,.95,.92),smoothstep(0.,.5,l)),f*smoothstep(.5,.28,d)*mix(.85,.3+.6*max(l,0.),smoothstep(-.1,.2,l)));}`,{transparent:true,depthWrite:false})));
 const air=new T.Mesh(new T.PlaneGeometry(3.2,3.2),mat(`varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 `uniform vec3 sun;uniform float fajar,kabut;varying vec2 u;void main(){float d=length(u),s=dot(u/d,normalize(sun.xy))*.5+.5;gl_FragColor=vec4(1.,.54,.46,(1.-kabut)*fajar*smoothstep(1.55,.95,d)*smoothstep(1.55,.95,d)*(.06+.62*s*s));}`,{transparent:true,depthWrite:false}));air.renderOrder=-1;
@@ -368,8 +378,10 @@ lintas.style.cssText=`left:${t.x-m.x}px;top:${ho-t.height/2-m.y-y}px;width:${t.w
 Object.assign(jalur,{dx:o.x+o.width/2-t.x-t.width/2,besar:Math.min(o.width*.46,o.height*.37)/(Math.min(t.width,t.height)*.35),dy:ht-akhir-c,dari:ho-c,sampai:akhir});panggung(0)};
 const geserPlanet=()=>{let p=Math.min(1,Math.max(0,(scrollY-jalur.dari)/(jalur.sampai-jalur.dari)));if(still)p=p>.5?1:0;const e=ruas(p,0,1);skala=mix(jalur.besar,1,e);tiba=ruas(p,.72,1);
 bola.style.transform=`translate(${jalur.dx*(1-e)}px,${jalur.dy*e}px) scale(${skala})`;bola.style.opacity=1-.68*ruas(p,.12,.4)*(1-ruas(p,.62,.9))};
+// Ponsel: tekstur dan titik lebih sedikit, dan 30 gambar per detik selama planet hanya berputar pelan.
+const kecil=matchMedia('(pointer:coarse)').matches||innerWidth<700;let sisa=0;const hemat=dt=>{sisa+=dt;if(kecil&&sisa<30)return 0;dt=sisa;sisa=0;return dt};
 const buildShip=async()=>{const T=await lib(),cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
-const gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,failIfMajorPerformanceCaveat:true}),scene=new T.Scene,cam=new T.PerspectiveCamera(50,1,.01,60),{ball,air,u,mat}=buatPlanet(T,innerWidth<700?220:340,.055,16000);
+const gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,failIfMajorPerformanceCaveat:true}),scene=new T.Scene,cam=new T.PerspectiveCamera(50,1,.01,60),{ball,air,u,mat}=buatPlanet(T,kecil?180:340,.055,kecil?9000:16000);u.medan.value=await panggang(T,gl,kecil?512:1024);
 const st=[];for(let i=0;i<900;i++){const v=new T.Vector3().randomDirection().multiplyScalar(14+Math.random()*30);st.push(v.x,v.y,v.z)}const sg=new T.BufferGeometry;sg.setAttribute('position',new T.Float32BufferAttribute(st,3));const sm=new T.PointsMaterial({color:'#ffe3dc',size:1.8,sizeAttenuation:false,transparent:true});
 // Suar di tiap lokasi: terlihat dari orbit dan dari permukaan.
 const suar=mat(`varying vec3 n,w;varying float t;void main(){t=position.y/.11+.5;n=normalize(mat3(modelMatrix)*normal);vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,`uniform float nyala;varying vec3 n,w;varying float t;void main(){float a=abs(dot(normalize(n),normalize(cameraPosition-w)));gl_FragColor=vec4(1.,.86,.78,a*a*(1.-t)*.95*nyala);}`,{transparent:true,depthWrite:false});
@@ -393,7 +405,7 @@ const hadap=i=>{const[x,y,z]=lokasi[i];return[-Math.atan2(x,z),Math.asin(y)]};
 const panggung=dt=>{geserPlanet();if(!tarik){if(fokus>=0){const[a,b]=hadap(fokus),k=still?1:1-Math.exp(-dt/300);yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k;miring+=(b-miring)*k}else if(!paused&&!still){yaw+=dt*.00009;miring+=(.2-miring)*(1-Math.exp(-dt/3000))}}
 const f=api(),r=jauh(jari()),cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(miring),sx=Math.sin(miring);
 pins.forEach((e,i)=>{const[a,b,c]=lokasi[i].map(v=>v*1.09),x=a*cy+c*sy,d=c*cy-a*sy,y=b*cx-d*sx,z=b*sx+d*cx,s=f/(r-z),o=tiba*Math.min(1,Math.max(0,(z-.12)*5));e.style.transform=`translate(-50%,-50%) translate(${x*s}px,${-y*s-14}px)`;e.style.opacity=o;e.style.visibility=o?'':'hidden'});
-if(ship&&!dlg.open){Object.assign(ship,{r,b:0,ox:0,oy:0,tutup:0,cincin:tiba,q:ship.arah(yaw,miring)});ship.draw(dt,bola.clientWidth,bola.clientHeight)}};
+if(ship&&!dlg.open){Object.assign(ship,{r,b:0,ox:0,oy:0,tutup:0,cincin:tiba,q:ship.arah(yaw,miring)});if(dt&&lit==1&&!tarik&&fokus<0&&!(dt=hemat(dt)))return;ship.draw(dt,bola.clientWidth,bola.clientHeight)}};
 const sorot=i=>{fokus=i;for(const e of[...pins,...$('work').querySelectorAll('button')])e.classList.toggle('on',+e.dataset.visit==i);if(still)panggung(0)};
 for(const e of[bola,$('work')]){e.addEventListener('pointerover',e=>{const b=e.target.closest('[data-visit]');if(b&&e.pointerType=='mouse'&&!tarik)sorot(+b.dataset.visit)});e.addEventListener('pointerleave',()=>sorot(-1));e.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))sorot(+e.target.dataset.visit)});e.addEventListener('focusout',()=>sorot(-1));
 e.addEventListener('click',e=>{const b=e.target.closest('[data-visit]');if(b&&!(e.detail&&geser>6))visit(+b.dataset.visit,b)})}
@@ -428,7 +440,7 @@ const tuju=i=>{dlg.style.setProperty('--p',now[i].c);[...$('tujuan').children].f
 const show=()=>{isi.style.visibility='';if(!still)[...dlg.querySelectorAll('.kepala>*,.muka li')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*70,easing:ease,fill:'backwards'}))};
 const hide=()=>{if(isi.style.visibility)return;isi.style.visibility='hidden';if(!still)isi.animate([{opacity:1,visibility:'visible',transform:'none'},{opacity:0,visibility:'visible',transform:'translateY(-22px)'}],{duration:380,easing:'ease-in'})};
 // Jalankan satu gerakan kamera; perintah baru membatalkan yang lama dan berangkat dari posisi terakhir.
-const sail=(gerak,ms)=>new Promise(done=>{const me=++step,t0=performance.now();let l=t0,ok=false;const f=t=>{if(me!=step||!dlg.open)return;const k=still?1:Math.min(1,Math.max(0,(t-t0)/ms));if(!ok)gerak(k);ship.draw(Math.max(0,Math.min(t-l,60)));l=t;if(k==1&&!ok){ok=true;done()}if(!still)requestAnimationFrame(f)};f(t0)});
+const sail=(gerak,ms)=>new Promise(done=>{const me=++step,t0=performance.now();let l=t0,ok=false;const f=t=>{if(me!=step||!dlg.open)return;const k=still?1:Math.min(1,Math.max(0,(t-t0)/ms));if(!ok)gerak(k);const dt=ok?hemat(t-l):t-l;if(!ok||dt)ship.draw(Math.max(0,Math.min(dt,60)));l=t;if(k==1&&!ok){ok=true;done()}if(!still)requestAnimationFrame(f)};f(t0)});
 const tinggi=(a,b,k)=>1+Math.exp(mix(Math.log(a-1),Math.log(b-1),k));
 // Turun dari orbit: planet berputar sependek mungkin sampai lokasinya ada tepat di depan kamera.
 const turun=i=>{const{T,r,b,ox,oy,tutup,cincin}=ship,q0=ship.q.clone(),v=new T.Vector3(...lokasi[i]).normalize().applyQuaternion(q0),q1=new T.Quaternion().setFromUnitVectors(v,new T.Vector3(0,Math.sin(DEPAN),Math.cos(DEPAN))).multiply(q0);
