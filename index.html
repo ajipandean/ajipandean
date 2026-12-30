@@ -38,40 +38,26 @@ nav a:not(.btn){position:relative;text-decoration:none;color:var(--soft);padding
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--hot);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}nav a:not(.btn):hover::after,nav a[aria-current]::after{transform:none}
 nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 
-.hero{position:relative;overflow:hidden;background:linear-gradient(#0000 76%,var(--bg)),radial-gradient(70% 80% at 68% 70%,#0c2458 0,#081330 48%,var(--bg) 82%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:10px;min-height:min(800px,100vh)}
-.say{display:grid;gap:24px;padding-top:70px;position:relative;z-index:6}
-.say h1{font-size:clamp(44px,5.6vw,82px);line-height:1.1;letter-spacing:-.05em}
-.peran{display:grid;gap:6px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--soft)}.peran b{font-weight:600;color:#fff}
-/* Satu planet besar bercincin; potret muncul dari dalam lingkarannya, kepala melewati tepi atas. --d: garis tengah planet. */
-#potret{--d:min(550px,41vw,72vh);--b:max(56px,calc((100% - var(--d)*1.13)/2 - 14px));position:relative;align-self:end;height:min(800px,100vh);min-height:560px;isolation:isolate}
-#potret>.bola,.sosok{position:absolute;left:50%;bottom:var(--b);width:var(--d);translate:-50%}
-.bola{height:var(--d);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 70% 22%,#5b93ff,#2459cf 34%,#0f2f86 62%,#071440 88%);box-shadow:4px -4px 18px #8fb6ff73,34px -34px 110px #2f6df080,0 0 90px #1b47b84d}
-.bola::before,.bola::after{content:"";position:absolute;inset:-12%}
-.bola::before{rotate:-16deg;opacity:.5;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27a%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.0032%20.03%27%20numOctaves%3D%276%27%20seed%3D%278%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.62%20%200%200%200%200%20.79%20%200%200%200%200%201%20%202.6%200%200%200%20-1.05%27/%3E%3C/filter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23a%29%27/%3E%3C/svg%3E") center/cover}
-/* Sisi malam di kiri bawah, sabit fajar di kanan atas. */
-.bola::after{inset:0;border-radius:50%;background:radial-gradient(circle closest-side at 47% 53%,#0000 98%,#7fb0ff4d 103%,#ffd3a8b3 109%,#fffaf2 113%),radial-gradient(circle at 74% 18%,#0000 30%,#050b2499 62%,#04071af2 84%)}
-.sosok{box-sizing:border-box;height:calc(var(--d)*1.13 + 40px);padding-top:40px;filter:drop-shadow(-8px 6px 18px #04081a99);-webkit-mask:radial-gradient(circle calc(var(--d)/2) at 50% calc(100% - var(--d)/2),#000 99.4%,#0000),linear-gradient(#000 0 0) top/100% 56% no-repeat;mask:radial-gradient(circle calc(var(--d)/2) at 50% calc(100% - var(--d)/2),#000 99.4%,#0000),linear-gradient(#000 0 0) top/100% 56% no-repeat}
-.sosok img{display:block;height:100%;width:auto;max-width:none;margin:auto;-webkit-mask-image:linear-gradient(#000 74%,#0000 99%);mask-image:linear-gradient(#000 74%,#0000 99%);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
-/* Fajar: matahari terbit dari balik tepi kanan atas planet. */
-.fajar{position:absolute;z-index:-1;left:calc(50% + var(--d)*.34);bottom:calc(var(--b) + var(--d)*.85);width:0;height:0;pointer-events:none}
-.fajar::before,.fajar i{content:"";position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%}
-.fajar::before{width:calc(var(--d)*1.5);height:calc(var(--d)*1.5);background:radial-gradient(closest-side,#fff8ee,#ffdcb4 8%,#ffae78a6 20%,#c98fd04d 38%,#5b86ff40 58%,#3d6dff1a 78%,#0000)}
-.fajar i{width:calc(var(--d)*2.3);height:calc(var(--d)*2.3);background:conic-gradient(from -50deg,#0000 0 3%,#ffe0c43d 5%,#0000 8% 11%,#ffe0c42e 13%,#0000 15% 19%,#ffe8d452 22%,#0000 25% 28%,#ffe0c433 30%,#0000 33% 37%,#ffe0c43d 40%,#0000 43% 46%,#ffe0c426 48%,#0000 50%);-webkit-mask-image:radial-gradient(closest-side,#000 12%,#0009 36%,#0000 80%);mask-image:radial-gradient(closest-side,#000 12%,#0009 36%,#0000 80%);filter:blur(20px);animation:fajar 14s ease-in-out infinite alternate}#potret.jeda .fajar i{animation-play-state:paused}
-.suar{position:absolute;left:calc(50% + var(--d)*.3536);bottom:calc(var(--b) + var(--d)*.8536);width:0;height:0;pointer-events:none}
-.suar::before{content:"";position:absolute;translate:-50% -50%;border-radius:50%;width:calc(var(--d)*.46);height:calc(var(--d)*.46);background:radial-gradient(closest-side,#fff,#fff6e6e6 7%,#ffdcb08c 20%,#ffb98033 48%,#0000)}
-@keyframes fajar{from{opacity:.5;rotate:-3deg}to{opacity:1;rotate:3deg}}
-.edar{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:url(#garis);stroke-width:1;pointer-events:none}.edar.blkg{z-index:-1}.edar .pita{fill:url(#garis);stroke:none;opacity:.2}
-/* Kilau bintang: berkelip bergantian di sekitar potret. */
-.kilau{position:absolute;z-index:-1;translate:-50% -50%;fill:#eef4ff;opacity:.7;pointer-events:none;animation:kilau 9s ease-in-out infinite both}#potret.jeda .kilau{animation-play-state:paused}
-@keyframes kilau{0%,56%,100%{opacity:0;transform:scale(.2) rotate(-30deg)}28%{opacity:.75;transform:none}}
-.satelit{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px;overflow:visible;pointer-events:none}
-.bulan{animation:orbit 20s linear infinite}#potret.jeda .bulan{animation-play-state:paused}
+/* Galaksi spiral mengelilingi nama. --R: jari-jari ruang teks, --cy: pusat galaksi dari atas. */
+.hero{--R:min(252px,28.5vh,37vw);--cy:calc(88px + var(--R)*1.25);position:relative;overflow:hidden;background:radial-gradient(calc(var(--R)*2.1) calc(var(--R)*1.15) at 50% var(--cy),#4a5fe02e,#5a3fc01c 48%,#0000),radial-gradient(75% 74% at 50% 46%,#0a1c48 0,#070f26 50%,var(--bg) 86%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hero.tarik{cursor:grabbing}
+.hero .wrap{min-height:max(calc(var(--cy) + var(--R)*1.08 + 146px),min(900px,100vh))}
+#potret{position:absolute;inset:0}
+#potret canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}
+#potret.polos{background:radial-gradient(calc(var(--R)*2.6) calc(var(--R)*1.5) at 50% var(--cy),#0000 34%,#5b86ff4d 58%,#0000)}
+.ukur{position:absolute;left:0;top:var(--cy);width:var(--R);height:0}
+.say{text-align:center;pointer-events:none}.say a{pointer-events:auto}
+.inti{position:absolute;z-index:3;left:50%;top:var(--cy);translate:-50% -50%}
+.inti{display:grid;gap:calc(var(--R)*.075);justify-items:center;width:calc(var(--R)*1.9)}
+.say h1{font-size:calc(var(--R)*.285);line-height:1.06;letter-spacing:-.05em;white-space:nowrap}
+.peran{display:grid;gap:2px;font-size:max(13px,calc(var(--R)*.074));line-height:1.45}.peran b{font-weight:600}
+/* Teks disinari galaksi: titik cahaya (--gx, --gy) ikut bergerak, --jl jangkauannya. */
+.say h1 span,.peran li{background:radial-gradient(circle calc(var(--R)*var(--jl,2.05)) at var(--gx,50%) var(--gy,50%),#fff 0,#fff6e6 14%,#e3ecff 40%,#93b4f0 74%,#6d92d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.say h1 span{display:inline-block;padding:.04em .06em .16em;margin:-.04em -.06em -.16em;font-weight:200;animation:solid 1.5s cubic-bezier(.2,.8,.2,1) both}
+.say h1 span:nth-of-type(2){font-weight:800;animation-delay:.2s}.say h1 span:nth-of-type(3){animation-delay:.4s}
+.say .row{position:absolute;z-index:3;left:0;right:0;top:calc(var(--cy) + var(--R)*1.08 + 26px);justify-content:center}.say .btn.alt{background:#05070fcc}
+.petunjuk{position:absolute;z-index:3;left:0;right:0;top:calc(var(--cy) + var(--R)*1.08 + 98px);max-width:none;text-align:center;font-size:13px;color:var(--soft);pointer-events:none}
 .hero{z-index:0}main{position:relative;z-index:1}.facts{position:relative;z-index:2}.end,footer{z-index:1}main{background:linear-gradient(#0000,var(--bg) 110px)}
 
-/* Nama lengkap dalam tiga baris; nama panggilan yang paling tebal. */
-.say h1 span{display:inline-block;font-weight:200;animation:solid 1.5s cubic-bezier(.2,.8,.2,1) both}
-.say h1 span:nth-of-type(2){font-weight:800;animation-delay:.2s}.say h1 span:nth-of-type(3){animation-delay:.4s}
 @keyframes solid{from{opacity:0;font-weight:200}}
 .peran,.say .row{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .peran{animation-delay:.42s}.say .row{animation-delay:.54s}
@@ -173,6 +159,12 @@ nav .btn{gap:0}
 .deep,#perjalanan,.end{position:relative;margin-top:calc(var(--h)*-1);padding-top:calc(var(--h) + 40px);background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95),var(--c) 99.8%,#0000) 0 0/100% calc(var(--h) + 1px) no-repeat,linear-gradient(var(--c),var(--d,var(--c))) 0 var(--h)/100% calc(100% - var(--h)) no-repeat}
 .deep::before,#perjalanan::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--h)*2);pointer-events:none;background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95),#0000 82%,#4f8bff40 96%,#c4d8ffb3 99.6%,#0000 99.9%)}
 #proyek,.deep,#perjalanan{padding-bottom:calc(var(--h) + 72px)}
+/* Aurora di atas cakrawala Skills: dua lapis tirai yang bergeser berlawanan dan bernapas pelan. */
+#proyek{position:relative;isolation:isolate;overflow:hidden;padding-bottom:calc(var(--h)*2.3 + 90px)}
+#proyek::before,#proyek::after{content:"";position:absolute;z-index:-1;left:-3%;right:-3%;bottom:0;height:calc(var(--h)*5);background:url(aurora-1.webp) center/100% 100%;pointer-events:none;opacity:.8;animation:aurora 19s ease-in-out infinite alternate}
+#proyek::after{background-image:url(aurora-2.webp);animation-duration:27s;animation-direction:alternate-reverse}
+body:has(#potret.jeda) #proyek::before,body:has(#potret.jeda) #proyek::after,body:has(#potret.jeda) .aku::after{animation-play-state:paused}
+@keyframes aurora{from{opacity:.45;transform:translateX(-2.2%)}to{opacity:.95;transform:translateX(2.2%)}}
 .sky{position:absolute;left:0;top:-76px;width:100%;height:calc(var(--h) + 76px);pointer-events:none}
 .deep{--c:#0d2860;--d:#071230;--soft:#bcd0f5;--line:#b8d0ff4d}#perjalanan{--c:#1b4aa6;--d:#0f2c6a;--soft:#dfe9ff}
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -182,19 +174,25 @@ nav .btn{gap:0}
 .skills>div::before,.skills>div::after{content:"";position:absolute;right:-90px;top:-110px;width:230px;height:230px;border-radius:50%;border:1px solid #b8d0ff2e;background:radial-gradient(circle at 26% 82%,var(--hot) 3px,#0000 4px);pointer-events:none}.skills>div::after{right:-50px;top:-70px;width:150px;height:150px;background:none}
 /* Garis waktu: yang sekarang paling besar dan terang, makin lama makin kecil dan jauh. */
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:60px 32px;margin-top:64px;background:linear-gradient(90deg,#fff,#ffffff1f) 0 0/100% 1px no-repeat}
-.path li{--u:40px;position:relative;padding-top:44px;display:grid;gap:10px;align-content:start}
-.path li::before{content:"";position:absolute;top:calc(var(--u)/-2);left:0;width:var(--u);height:var(--u);border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#dceaff 42%,#4f86e0);box-shadow:0 0 0 8px #ffffff1a,0 0 34px #cfe0ff73}
-.path li:nth-child(n+3)::before{background:radial-gradient(circle at 32% 26%,#6f9cf0,#1d469c 55%,#071230);box-shadow:0 0 0 1px #b8d0ff66}.path li:nth-child(3){--u:28px}.path li:nth-child(4){--u:18px}
+.path li{position:relative;padding-top:50px;display:grid;gap:10px;align-content:start}
+/* Fase bulan: sabit di awal perjalanan, purnama di posisi sekarang. --t: terang pendarnya. */
+.fase{position:absolute;top:-29px;left:0;width:58px;height:58px;border-radius:50%;box-shadow:0 0 44px rgb(207 224 255/var(--t))}
 .path span{justify-self:start;padding:4px 13px;border:1px solid #ffffff59;border-radius:99px;font-size:14px;font-weight:600}.path li:nth-child(-n+2) span{border-color:var(--dawn);background:var(--dawn);color:var(--dark)}
 
 /* Kontak: matahari terbit, cahayanya naik ke bagian di atasnya. */
 .end::before{content:"";position:absolute;left:0;right:0;top:-240px;height:calc(var(--h) + 240px);pointer-events:none;background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95 + 240px),#0000 97%,#fff 99.6% 100.2%,#ffd0a0cc 102%,#ff9a5a66 112%,#0000 140%);-webkit-mask-image:radial-gradient(60% 100% at 50% 100%,#000 30%,#0000);mask-image:radial-gradient(60% 100% at 50% 100%,#000 30%,#0000)}
-.end{--c:#edf3ff;--d:#b4cdff;color:var(--dark);text-align:center}.end h2{max-width:22ch}
+.end{--c:#edf3ff;--d:#b4cdff;padding-bottom:0;color:var(--dark)}.end h2{max-width:22ch}
 .end .btn{background:var(--dark);border-color:var(--dark);color:#fff}.end .btn.alt{background:none;color:var(--dark)}.end .btn.alt:hover{border-color:var(--dark);box-shadow:0 0 0 5px #05070f26}.end :focus-visible{outline-color:var(--dark)}
-.end .wrap{display:grid;justify-items:center;gap:24px}
-.end .row{justify-content:center}.end p{color:#33405f}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,64px)}
+.ajak{display:grid;justify-items:start;gap:24px;align-self:center;padding-bottom:40px}
+/* Foto di depan matahari yang sudah terbit penuh. */
+.aku{--w:min(380px,72vw);position:relative;isolation:isolate;justify-self:center;width:var(--w);margin-bottom:64px}
+.aku::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--w);border-radius:50%;background:radial-gradient(circle at 50% 34%,#fff 34%,#eef4ff 64%,#c9dbff);box-shadow:0 0 0 1px #fff,0 0 44px #ffffffe6}
+.aku::after{content:"";position:absolute;z-index:-2;inset:auto calc(var(--w)*-.1 - 10px) calc(var(--w)*-.1 - 10px);height:calc(var(--w)*1.2 + 20px);background:radial-gradient(circle at 50% 10.5px,#2f6df0 3.5px,#2f6df02e 4.5px 9px,#0000 10px),radial-gradient(closest-side,#0000 calc(100% - 11.5px),#2f6df066 calc(100% - 11px) calc(100% - 10.5px),#0000 calc(100% - 10px));animation:orbit 46s linear infinite}
+.aku img{display:block;width:100%;height:calc(var(--w)*1.2);object-fit:contain;object-position:bottom;-webkit-mask:radial-gradient(circle calc(var(--w)/2) at 50% calc(100% - var(--w)/2),#000 99.4%,#0000),linear-gradient(#000 0 0) top/100% 58% no-repeat;mask:radial-gradient(circle calc(var(--w)/2) at 50% calc(100% - var(--w)/2),#000 99.4%,#0000),linear-gradient(#000 0 0) top/100% 58% no-repeat}
+.end p{color:#33405f}
 .mail{padding-block:6px;font-size:clamp(21px,3.6vw,42px);font-weight:500;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-thickness:1px}
-.end .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}.links a{padding-block:10px}
+.end .links{display:flex;flex-wrap:wrap;gap:6px 30px}.links a{padding-block:10px}
 footer{position:relative;margin-top:-1px;padding-block:24px;background:#b4cdff;font-size:15px;color:#33405f;text-align:center}
 #note{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--dark);color:#fff;border:1px solid var(--hot);padding:12px 22px;border-radius:99px;width:max-content;max-width:calc(100vw - 32px)}#note:empty{display:none}
 
@@ -240,25 +238,23 @@ html:has(#visit[open]){overflow:hidden}
 @media(max-width:900px){:root{--h:68px}.skills>div::before{right:-64px;top:-84px;width:140px;height:140px}.skills>div::after{right:-40px;top:-60px;width:92px;height:92px}.path{grid-template-columns:repeat(2,minmax(0,1fr));background:none}.path li{border-top:1px solid #ffffff59}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tek{grid-column:2}nav div{gap:18px}}
 @media(max-width:680px){
 :root{--h:36px}nav a:not(.btn):not([href="#kontak"]){display:none}nav .btn span{display:none}
-.hero{background:linear-gradient(#0000 84%,var(--bg)),radial-gradient(120% 46% at 50% 76%,#0c2458 0,#081330 55%,var(--bg) 100%)}
-.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
-.say{padding-top:108px;gap:20px}.say h1{font-size:min(14.6vw,76px)}.say .btn{padding-inline:13px}
-#potret{--d:72vw;height:calc(var(--d)*1.13 + 92px);min-height:0}.satelit{width:52px;height:52px;margin:-26px}
+.hero{--R:39vw;--cy:calc(92px + var(--R)*1.25)}.hero .wrap{min-height:calc(var(--cy) + var(--R)*1.08 + 168px)}.say .btn{padding-inline:13px}
+#proyek{padding-bottom:210px}#proyek::before,#proyek::after{left:-50%;right:-50%;height:250px}
 .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
 .path,.old article,.ai ul{grid-template-columns:minmax(0,1fr)}.ai li,.ai li:first-child{padding:30px 0;background:linear-gradient(90deg,#0000,#b8d0ff4d 20% 80%,#0000) 0 0/100% 1px no-repeat}.ai li:last-child{padding-bottom:0}.old .tek{grid-column:1}
 }
+@media(max-width:900px){.end .wrap{grid-template-columns:minmax(0,1fr);text-align:center}.ajak{justify-items:center;padding-bottom:8px}.ajak .row,.end .links{justify-content:center}.aku{--w:min(300px,72vw)}}
 @media(max-width:680px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#proyek">Skip to projects</a>
 <nav aria-label="Main navigation"><div><b>Aji Pandean</b><a href="#proyek">Projects</a><a href="#keahlian">Skills</a><a href="#perjalanan">Journey</a><a href="#kontak">Contact</a><a class="btn cv" href="CV-Aji-Pandean.pdf" download aria-label="Download CV"><span>Download&nbsp;</span>CV</a></div></nav>
 
-<header class="hero"><div class="wrap">
-<div class="say"><h1><span>Muhamad</span> <br><span>Aji Pandean</span> <br><span>Mertayasa</span></h1>
-<ul class="peran"><li><b>Software Engineer</b> at Djoin</li><li><b>Tech Founder</b> at Leskoding</li></ul>
+<header class="hero"><div id="potret" aria-hidden="true"><canvas></canvas><i class="ukur"></i></div><div class="wrap">
+<div class="say"><div class="inti"><h1><span>Muhamad</span> <br><span>Aji Pandean</span> <br><span>Mertayasa</span></h1>
+<ul class="peran"><li><b>Software Engineer</b> at Djoin</li><li><b>Tech Founder</b> at Leskoding</li></ul></div>
 <div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5.500 8 10 12.500 14.500 8M3 17h14"/></svg>Download CV</a><a class="btn alt" href="#proyek">Explore projects</a></div></div>
-<div id="potret"><div class="fajar" aria-hidden="true"><i></i></div><div class="bola" aria-hidden="true"></div><div class="suar" aria-hidden="true"></div><div class="sosok"><img src="aji.webp" width="900" height="1211" alt="Aji Pandean" fetchpriority="high"></div></div>
-</div><button id="pause"></button></header>
+</div><p class="petunjuk">Drag to spin, tap for a supernova</p><button id="pause"></button></header>
 
 <section class="facts" aria-label="At a glance"><div class="wrap"><div><b>8 years</b>building on GitHub, since 2018</div><div><b>4</b>AI features in two products, from student reports to a Game Master</div><div><b>3</b>Leskoding apps on one platform</div><div><b>10</b>projects, from an automatic gate to an AI-driven game</div></div></section>
 
@@ -275,7 +271,7 @@ html:has(#visit[open]){overflow:hidden}
 <li><span>From 2018</span><h3>STMIK Primakara</h3><p>Bachelor's program in Informatics Engineering in Denpasar, Bali.</p></li></ul></div></section>
 </main>
 
-<section class="band end" id="kontak"><div class="wrap"><h2>Have an idea waiting to be built?</h2><p>A new project, a collaboration, or a technical chat, tell me about it. I'm all ears.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Copy email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div></section>
+<section class="band end" id="kontak"><div class="wrap"><div class="ajak"><h2>Have an idea waiting to be built?</h2><p>A new project, a collaboration, or a technical chat, tell me about it. I'm all ears.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Copy email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div><div class="aku"><img src="aji.webp" width="900" height="1211" alt="Aji Pandean" loading="lazy"></div></div></section>
 <footer><div class="wrap">Muhamad Aji Pandean Mertayasa, Bali, Indonesia</div></footer>
 <dialog id="visit" aria-labelledby="vjudul"><div class="isi" tabindex="-1"><div id="vdata"></div></div><div class="atas"><button class="btn alt" id="pulang">Back to orbit</button><div id="tujuan" role="group" aria-label="Project locations"></div></div><button id="gulir" aria-label="Scroll down"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v23M3 18l8 8 8-8"/></svg></button></dialog>
 <div id="hint" aria-hidden="true">Drag</div>
@@ -328,30 +324,49 @@ const pins=[...$('bola').querySelectorAll('button')];
 const ikon={'Laravel':['laravel','#ff2d20'],'Filament':['filament','#e08a00'],'Next.js':['nextdotjs','#000'],'OpenAI API':['openai','#000'],'Docker':['docker','#2496ed'],'Go':['go','#00a0c4'],'VOICEVOX':['suara','#3f8f4f'],'SQLite':['sqlite','#0f5f8c'],'Flutter':['flutter','#027dfd'],'PostgreSQL':['postgresql','#4169e1'],'JavaScript':['javascript','#d0a800'],'FrankenPHP':['php','#777bb4'],'TypeScript':['typescript','#3178c6'],'Vite':['vite','#646cff'],'Scratch':['scratch','#4d97ff'],'Vue.js':['vuedotjs','#2fa373'],'GCP':['googlecloud','#4285f4'],'Blade':['kode','#ff2d20'],'React Native':['react','#149eca'],'Figma':['figma','#f24e1e'],'Node.js':['nodedotjs','#5fa04e'],'Express':['express','#000'],'PHP':['php','#777bb4'],'MySQL':['basisdata','#00758f'],'Tailwind CSS':['tailwindcss','#06a5c4'],'Google Cloud Platform':['googlecloud','#4285f4'],'Caddy':['gembok','#1f88c0'],'Git':['git','#f03c2e'],'GitHub':['github','#181717']};
 const tek=s=>`<ul class="tek" aria-label="Technologies">${s.split(', ').map(n=>`<li><svg style="color:${ikon[n][1]}" aria-hidden="true"><use href="logo/teknologi.svg#${ikon[n][0]}"/></svg>${n}</li>`).join('')}</ul>`;
 $('rows').innerHTML=old.map(p=>`<article><div><b>${p.t}</b><p class="when">${p.r}, ${p.d}</p></div><div><p>${p.l}</p></div>${tek(p.s)}</article>`).join('');
+// Bagian terang tiap fase, dari purnama mundur ke sabit: batas gelapnya berupa setengah elips.
+document.querySelectorAll('.path li').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<svg class="fase" style="--t:${[.7,.5,.28,.12][i]}" viewBox="-30 -30 60 60" aria-hidden="true">${i?'':'<filter id="lembut" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter><radialGradient id="wajah" cx=".62" cy=".36" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#dfe9ff"/><stop offset="1" stop-color="#9fbcf2"/></radialGradient><clipPath id="tepi"><circle r="29"/></clipPath>'}<mask id="fase${i}" maskUnits="userSpaceOnUse" x="-34" y="-34" width="68" height="68"><path fill="#fff" filter="url(#lembut)" d="${['M-40-40h80v80h-80z','M0-40H40V40H0V29A17 29 0 0 1 0-29z','M1-40H40V40H1z','M0-40H40V40H0V29A19 29 0 0 0 0-29z'][i]}"/></mask><circle r="29" fill="#0c2154"/><g clip-path="url(#tepi)"><g mask="url(#fase${i})"><circle r="29" fill="url(#wajah)"/><g fill="#6f93d6" opacity=".26"><path d="M-15-14q8-8 17-4 5 6-2 11-6 6-13 3-7-4-2-10zM6-2q9-5 14 2 2 8-6 11-10 1-11-5 0-5 3-8zM-17 5q8-2 11 4 1 7-6 8-8-2-5-12z"/><circle cx="4" cy="19" r="3.4"/><circle cx="18" cy="-13" r="2.8"/><circle cx="-23" cy="-3" r="2"/></g></g></g><circle r="28.6" fill="none" stroke="#b8d0ff" stroke-opacity=".45" stroke-width=".8"/></svg>`));
 $('skills').innerHTML=[['Backend','Clean foundations for products that will grow.','Go, PHP, Laravel, Node.js, Express, PostgreSQL, MySQL, SQLite'],['Web','Designs that stay precise once they become code.','TypeScript, JavaScript, Next.js, Vue.js, Tailwind CSS, Figma'],['Mobile','Write once, run across platforms.','Flutter, React Native'],['Cloud and AI','Ready to ship, with AI where it belongs.','Google Cloud Platform, Docker, Caddy, OpenAI API, Git, GitHub']].map(([h,p,l])=>`<div><h3>${h}</h3><p>${p}</p>${tek(l)}</div>`).join('');
 
 
 const ease='cubic-bezier(.2,.8,.2,1)';
 
-// Tiga cincin sepusat mengelilingi planet: [jari-jari (x radius planet), teknologi, posisi awal (per tujuh putaran)]. Kecepatannya sama supaya ikon tidak pernah bertabrakan.
-const potret=$('potret'),bumi=potret.querySelector('.bola'),MIRING=-16*Math.PI/180,cm=Math.cos(MIRING),sm=Math.sin(MIRING),orbit=[[1.14,'Go, Laravel, PostgreSQL',[0,2,5]],[1.25,'Next.js, Flutter',[1,4]],[1.36,'OpenAI API, Docker',[3,6]]].map(([r,l,p])=>({r,l:l.split(', '),p}));let putar=.5;
-for(const k of['blkg','dpn'])potret.insertAdjacentHTML('beforeend',`<svg class="edar ${k}" aria-hidden="true">${'<path/>'.repeat(orbit.length)}<path class="pita"/></svg>`);
-// Tiap teknologi jadi planet kecil dalam warna situs: [warna, ukuran, hiasan].
-const rona={anggur:['#0d1e48','#dfe9ff'],tembaga:['#2a5cc0','#eef4ff'],fajar:['#dfeaff','#0a1738']};
-const rupa={'Go':['fajar',1,'cincin'],'Laravel':['tembaga',.9],'PostgreSQL':['anggur',.96],'Next.js':['anggur',1,'bulan'],'Flutter':['tembaga',.94],'OpenAI API':['anggur',.96],'Docker':['tembaga',1]};
-const cincin=k=>`<path d="M-46 0A46 13 0 0 ${k} 46 0" transform="rotate(-18)" fill="none" stroke="#cfe0ff" stroke-width="1.3" opacity=".75"/>`;
-potret.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="garis"><stop stop-color="#9dbcff" stop-opacity=".2"/><stop offset=".5" stop-color="#cfe0ff" stop-opacity=".7"/><stop offset="1" stop-color="#9dbcff" stop-opacity=".2"/></linearGradient><radialGradient id="terang" cx=".64" cy=".68" r=".72"><stop offset=".55" stop-color="#cfe0ff" stop-opacity="0"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".42"/></radialGradient><radialGradient id="gelap" cx=".3" cy=".26" r=".9"><stop offset=".45" stop-color="#05070f" stop-opacity="0"/><stop offset="1" stop-color="#05070f" stop-opacity=".7"/></radialGradient></svg>');
-const planet=n=>{const[w,,b]=rupa[n],[isi,logo]=rona[w];return`<svg class="satelit" viewBox="-50 -50 100 100" aria-hidden="true">${b=='cincin'?cincin(1):''}<circle r="30" fill="${isi}"/><circle r="30" fill="url(#terang)"/><circle r="30" fill="url(#gelap)"/><svg x="-13" y="-14" width="26" height="26" fill="${logo}" color="${logo}"><use href="logo/teknologi.svg#${ikon[n][0]}"/></svg>${b=='cincin'?cincin(0):b=='bulan'?'<g class="bulan"><circle cx="40" r="2.800" fill="#cfe0ff"/></g>':''}</svg>`};
-for(const o of orbit)o.e=o.l.map(n=>{potret.insertAdjacentHTML('beforeend',planet(n));return potret.lastChild});
-// Kilau: [x%, y%, ukuran px, jeda s].
-potret.insertAdjacentHTML('beforeend',[[15,26,16,0],[84,19,18,3],[95,46,10,6]].map(([x,y,u,j])=>`<svg class="kilau" viewBox="0 0 24 24" width="${u}" height="${u}" style="left:${x}%;top:${y}%;animation-delay:${-j}s" aria-hidden="true"><path d="M12 0q1 11 12 12-11 1-12 12-1-11-12-12Q11 11 12 0z"/></svg>`).join(''));
-const garis=[...potret.querySelectorAll('.edar')].map(e=>e.children);
-const ukurOrbit=()=>{const R=bumi.offsetWidth/2,x0=bumi.offsetLeft,y0=bumi.offsetTop+R;
-orbit.forEach((o,i)=>{o.x=x0;o.y=y0;o.rx=o.r*R;o.ry=o.rx*.27;const x=o.rx*cm,y=o.rx*sm;garis.forEach((g,j)=>g[i].setAttribute('d',`M${o.x-x} ${o.y-y}A${o.rx} ${o.ry} -16 0 ${j?0:1} ${o.x+x} ${o.y+y}`))});
-const[a,,c]=orbit,t=(o,k)=>`${x0+k*o.rx*cm} ${y0+k*o.rx*sm}`;garis.forEach((g,j)=>g[3].setAttribute('d',`M${t(a,-1)}A${a.rx} ${a.ry} -16 0 ${j?0:1} ${t(a,1)}L${t(c,1)}A${c.rx} ${c.ry} -16 0 ${j?1:0} ${t(c,-1)}z`));edar(0)};
-// Separuh putaran lewat di balik planet, separuhnya di depan potret.
-const edar=dt=>{putar+=dt/20000;for(const o of orbit)o.e.forEach((e,i)=>{const a=putar+o.p[i]*Math.PI*2/7,z=Math.sin(a),x=o.rx*Math.cos(a),y=o.ry*z;e.style.transform=`translate(${o.x+x*cm-y*sm}px,${o.y+x*sm+y*cm}px) scale(${rupa[o.l[i]][1]*(.84+.16*z)})`;e.style.zIndex=z<0?-1:1})};
-ukurOrbit();new ResizeObserver(ukurOrbit).observe(potret);
+// Galaksi di hero: bisa diputar, bintangnya berkumpul di sekitar kursor, ketukan memunculkan supernova. Tanpa WebGL, pendar CSS yang tampil.
+const potret=$('potret'),pahlawan=document.querySelector('.hero'),kanvas=potret.querySelector('canvas'),gl=kanvas.getContext('webgl',{antialias:false}),JML=innerWidth<700?16000:42000;
+const galaksi=gl&&(()=>{const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,`attribute vec4 a;attribute float b;uniform vec2 res,pusat,titik;uniform vec3 bentuk;uniform float R,kena,sudut,condong,dpr;varying vec4 w;
+void main(){float r=a.x*bentuk.x,th=a.y+sudut,k=bentuk.y+condong*.45,ro=bentuk.z;vec3 p=vec3(r*cos(th),r*sin(th),a.z);p=vec3(p.x,p.y*cos(k)-p.z*sin(k),p.y*sin(k)+p.z*cos(k));vec2 q=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*p.xy;
+vec2 m=(titik-pusat)/R-q;float d=length(m);q+=normalize(m+1e-5)*.34*exp(-d*d*3.2);
+float g=kena*5.,j=length(q);q+=normalize(q+1e-5)*.3*exp(-pow(abs(j-g),2.)*9.)*exp(-g*.35)*step(.001,kena);
+gl_Position=vec4((pusat+q*R)/res*2.-1.,0.,1.);gl_PointSize=a.w*dpr*(1.+p.z*.12);
+vec3 c=mix(mix(vec3(.96,.97,1.),vec3(.38,.57,1.),smoothstep(.5,2.1,a.x)),vec3(.85,.5,1.),step(.965,b));
+w=vec4(c,(.12+.88*smoothstep(.66,1.1,length(q)))*(a.w>6.?.11:.8+.7*b)*(1.-smoothstep(2.6,3.6,a.x)*.7));}`],[gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 w;void main(){float a=w.a*pow(max(0.,1.-length(gl_PointCoord-.5)*2.),1.6);gl_FragColor=vec4(w.rgb*a,a*.6);}`]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o)}
+gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return;gl.useProgram(p);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+// Tiap bintang: jarak, sudut di lengan spiral, ketebalan, ukuran, acak. Setiap yang kesembilan jadi kabut.
+const v=[];for(let i=0;i<JML;i++){const r=.12+3.4*Math.random()**.8,s=(Math.random()+Math.random()+Math.random()-1.5)*(.5/(r+.35)+.16);v.push(r,i%2*Math.PI+2.7*Math.log(r+.3)+s*(Math.random()<.2?3:1),(Math.random()-.5)*.16*Math.exp(-r*.4)*(1+3*Math.exp(-r*4)),i%9?1.3+2.6*Math.random()**7:18+Math.random()*30,Math.random())}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+for(const[n,k,o]of[['a',4,0],['b',1,16]]){const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,20,o)}
+return Object.fromEntries(['res','pusat','titik','bentuk','R','kena','sudut','condong','dpr'].map(n=>[n,gl.getUniformLocation(p,n)]))})();
+potret.classList.toggle('polos',!galaksi);
+// sudut: putaran galaksi, laju: sisa dorongan seretan, condong: kemiringan -1 sampai 1, kena: umur supernova 0 sampai 1.
+const JAUH=[-9e3,-9e3];let waktu=20,sudut=.7,laju=0,condong=0,mau=0,kena=0,pegang=null,titik=JAUH,kotak;
+const inti=document.querySelector('.inti'),baris=[...inti.querySelectorAll('h1 span,li')];
+// Layar sempit: galaksi lebih kecil dan berdiri miring supaya lengannya tetap terlihat.
+const ukur=()=>{const w=pahlawan.clientWidth,h=pahlawan.clientHeight,u=potret.querySelector('.ukur'),R=u.offsetWidth,cy=u.offsetTop,s=Math.min(devicePixelRatio,2,Math.sqrt((innerWidth<700?7e5:2.4e6)/(w*h)));kanvas.width=w*s;kanvas.height=h*s;
+kotak={w,h,R,cy,s,bentuk:w/R<3.4?[.74,.86,-1.05]:[1,1.02,-.32],letak:baris.map(e=>{let x=w/2-inti.offsetWidth/2,y=cy-inti.offsetHeight/2;for(let p=e;p&&p!=inti;p=p.offsetParent){x+=p.offsetLeft;y+=p.offsetTop}return[x,y]})};lukis()};
+const lukis=()=>{const{w,h,R,cy,s,bentuk,letak}=kotak;
+if(galaksi){const g=galaksi;gl.viewport(0,0,kanvas.width,kanvas.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(g.res,kanvas.width,kanvas.height);gl.uniform2f(g.pusat,w/2*s,(h-cy)*s);gl.uniform2f(g.titik,titik[0]*s,(h-titik[1])*s);gl.uniform3f(g.bentuk,...bentuk);gl.uniform1f(g.R,R*s);gl.uniform1f(g.kena,kena);gl.uniform1f(g.sudut,sudut);gl.uniform1f(g.condong,condong);gl.uniform1f(g.dpr,s);gl.drawArrays(gl.POINTS,0,JML)}
+const a=sudut+2.6,l=Math.hypot(Math.cos(a),Math.sin(a)*.6),x=Math.cos(a)/l,y=Math.sin(a)*.6/l;pahlawan.style.setProperty('--jl',(2.05+1.6*Math.sin(Math.PI*Math.min(1,kena*1.6))).toFixed(3));
+baris.forEach((e,i)=>{e.style.setProperty('--gx',(w/2+x*R-letak[i][0]).toFixed(1)+'px');e.style.setProperty('--gy',(cy-y*R-letak[i][1]).toFixed(1)+'px')})};
+const edar=dt=>{if(!kotak)return;const d=dt/1000;waktu+=d;if(kena&&(kena+=d*.42)>1)kena=0;
+if(!pegang){laju*=Math.exp(-d*1.6);mau=Math.sin(waktu*.13)*.18}sudut+=(laju+.035)*d;condong+=(mau-condong)*(1-Math.exp(-d*(pegang?14:3.2)));lukis()};
+const posisi=e=>{const b=pahlawan.getBoundingClientRect();return[e.clientX-b.x,e.clientY-b.y]};
+pahlawan.addEventListener('pointermove',e=>{if(!kotak)return;const[x,y]=titik=posisi(e);if(!pegang)return;
+const dx=x-pegang.px;pegang.px=x;pegang.geser=Math.max(pegang.geser,Math.hypot(x-pegang.x,y-pegang.y));mau=Math.max(-1,Math.min(1,pegang.m+(y-pegang.y)/kotak.R*.8));
+if(paused){sudut+=dx*.006;condong=mau;lukis()}else{laju=laju*.7+dx*.012;sudut+=dx*.0015}});
+pahlawan.addEventListener('pointerdown',e=>{if(!kotak||e.target.closest('a,button'))return;const[x,y]=titik=posisi(e);pegang={x,y,px:x,geser:0,m:condong};pahlawan.classList.add('tarik');if(e.pointerType=='mouse')pahlawan.setPointerCapture(e.pointerId)});
+for(const n of['pointerup','pointercancel'])pahlawan.addEventListener(n,e=>{if(pegang&&n=='pointerup'&&pegang.geser<6&&!paused)kena=.001;pegang=null;pahlawan.classList.remove('tarik');if(e.pointerType!='mouse')titik=JAUH});
+pahlawan.addEventListener('pointerleave',()=>{titik=JAUH});if(still)document.querySelector('.petunjuk').textContent='Drag to spin the galaxy';
+new ResizeObserver(ukur).observe(pahlawan);document.fonts.ready.then(ukur);
 let lit=still?1:0,trip=false,last=0;
 // Bintang latar hero dan bagian proyek.
 const bintang=n=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" fill="#fff">${Array.from({length:n},(_,i)=>`<circle cx="${(Math.random()*1400).toFixed()}" cy="${(Math.random()*(n>60?720:800)).toFixed()}" r="${.5+i%4*.3}" opacity="${.14+i%4*.1}"/>`).join('')}</svg>`)}")`;
