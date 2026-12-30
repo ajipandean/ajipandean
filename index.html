@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Portfolio Aji Pandean</title>
+<title>Muhamad Aji Pandean Mertayasa</title>
 <meta name="claude:search" content="Portfolio pribadi Aji Pandean, software engineer di Bali. Pengunjung bisa memutar orbit 3D berisi proyek, mendarat di lokasi tiap proyek untuk melihat detailnya, membuka kode di GitHub, menyalin email, dan mengunduh CV PDF. Tampilannya futuristik, bertema planet merah, dari orbit yang gelap sampai permukaan yang terang. Juga dikenal sebagai profile page atau resume online.">
 <meta name="description" content="Aji Pandean, software engineer dan Tech Founder di Bali. Dari gagasan, menjadi kenyataan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,33 +41,40 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .hero{position:relative;overflow:hidden;background:linear-gradient(#0000 76%,var(--bg)),radial-gradient(60% 70% at 72% 53%,#6b1424 0,#3a0b18 44%,var(--bg) 80%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:10px;min-height:min(800px,100vh)}
 .say{display:grid;gap:24px;padding-top:70px;position:relative;z-index:6}
-.say p{font-size:17px;max-width:44ch;text-wrap:balance}
-#orb{height:min(800px,100vh);min-height:560px}
-/* Satu planet untuk seluruh halaman: besar di hero, lalu menempel di layar sampai tiba di bagian proyek. */
+.say h1{font-size:clamp(44px,5.6vw,82px);line-height:1.1;letter-spacing:-.05em}
+.peran{display:grid;gap:6px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--soft)}.peran b{font-weight:600;color:#fff}
+/* Potret di pusat orbit: separuh tiap cincin lewat di belakang bahu, separuhnya di depan. Badan memudar ke warna latar. */
+#potret{position:relative;align-self:end;display:grid;justify-items:center;align-items:end;height:min(800px,100vh);min-height:560px;isolation:isolate}
+#potret::before{content:"";position:absolute;z-index:-1;left:50%;top:12%;width:min(112%,720px);aspect-ratio:1;translate:-50%;border-radius:50%;background:radial-gradient(#ff8a7680,#c5343d4d 38%,#0000 68%)}
+#potret img{height:84%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 80%,#0000 98%);mask-image:linear-gradient(#000 80%,#0000 98%);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.edar{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:url(#garis);stroke-width:1;pointer-events:none}.edar.blkg{z-index:-1}
+/* Kilau bintang: berkelip bergantian di sekitar potret. */
+.kilau{position:absolute;z-index:-1;translate:-50% -50%;fill:#fff1ec;opacity:.7;pointer-events:none;animation:kilau 9s ease-in-out infinite both}#potret.jeda .kilau{animation-play-state:paused}
+@keyframes kilau{0%,56%,100%{opacity:0;transform:scale(.2) rotate(-30deg)}28%{opacity:.75;transform:none}}
+.satelit{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px;overflow:visible;pointer-events:none}
+.bulan{animation:orbit 20s linear infinite}#potret.jeda .bulan{animation-play-state:paused}
 .hero{z-index:0}main{position:relative;z-index:1}.facts{position:relative;z-index:2}.end,footer{z-index:1}main{background:linear-gradient(#0000,var(--bg) 110px)}
-#lintas{position:absolute;pointer-events:none}#proyek :is(.top,.work,.old){position:relative;z-index:1}
 
-/* Tagline memadat kata demi kata: gagasan yang tipis menjadi kenyataan yang kokoh. */
+/* Nama lengkap dalam tiga baris; nama panggilan yang paling tebal. */
 .say h1 span{display:inline-block;font-weight:200;animation:solid 1.5s cubic-bezier(.2,.8,.2,1) both}
-.say h1 span:nth-of-type(2){font-weight:350;animation-delay:.12s}.say h1 span:nth-of-type(3){font-weight:550;animation-delay:.3s}.say h1 span:nth-of-type(4){font-weight:800;animation-delay:.48s}
+.say h1 span:nth-of-type(2){font-weight:800;animation-delay:.2s}.say h1 span:nth-of-type(3){animation-delay:.4s}
 @keyframes solid{from{opacity:0;font-weight:200}}
-.say p,.say .row{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.say p{animation-delay:.42s}.say .row{animation-delay:.54s}
+.peran,.say .row{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.peran{animation-delay:.42s}.say .row{animation-delay:.54s}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 
 #hint{position:fixed;left:0;top:0;z-index:15;display:grid;place-items:center;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--dawn);color:var(--dark);font-size:14px;font-weight:600;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s cubic-bezier(.2,.8,.2,1),translate .18s ease-out}#hint.on{opacity:1;scale:1}
 #pause{position:absolute;right:max(4vw,18px);bottom:18px;z-index:7;width:46px;height:46px;border:1px solid #ffffff59;border-radius:50%;background:#2c0915f0;color:#fff;cursor:pointer;transition:border-color .3s}#pause:hover{border-color:#fff}#pause svg{display:block;margin:auto}
 
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;padding-top:44px}
-.facts .wrap div{color:#ffe9e5}
-.facts b{display:block;font-size:clamp(32px,3.8vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.2;color:#fff}
+.facts .wrap div{padding-left:22px;border-left:1px solid;border-image:linear-gradient(#ff8a7699,#ff8a7600) 1;color:var(--soft)}
+.facts b{display:block;width:fit-content;padding-right:.06em;margin-bottom:6px;font-size:clamp(40px,4.6vw,64px);font-weight:250;letter-spacing:-.05em;line-height:1.1;color:#fff;background:linear-gradient(100deg,#fff 20%,#ffb3a2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#0000}
 
 .top{display:grid;gap:16px;margin-bottom:34px}
 /* Satu planet untuk semua proyek: planet dan orbit di satu sisi, daftar lokasinya di sisi lain. */
 .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:20px clamp(20px,4vw,60px)}
 [hidden]{display:none!important}main{overflow-x:clip}
-#tempat{height:min(84vh,720px);margin-left:calc(-1*max(4vw,18px))}
-#bola{position:sticky;user-select:none;-webkit-user-select:none}
+#bola{position:relative;height:min(84vh,720px);margin-left:calc(-1*max(4vw,18px));user-select:none;-webkit-user-select:none}
 #raba{position:absolute;inset:0;margin:auto;height:70%;max-width:100%;aspect-ratio:1;border-radius:50%;pointer-events:auto;cursor:grab;touch-action:pan-y}#raba:active{cursor:grabbing}
 #bola:not(.siap)::before{content:"";position:absolute;inset:0;margin:auto;height:70%;max-width:100%;aspect-ratio:1;border-radius:50%;background:#1f050f}#bola.gagal:not(.siap)::before{background:radial-gradient(circle at 32% 26%,#cf3a3c,#4a0e1c 58%,#2a0813 86%)}
 #bola canvas,#visit canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -148,17 +155,22 @@ nav .btn{gap:0}
 .old b{transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}.old article:hover b{color:var(--hot);transform:translateX(8px)}
 
 /* Tiap bagian adalah cakrawala yang menutup bagian sebelumnya. */
-.deep,#perjalanan,.end{position:relative;margin-top:calc(var(--h)*-1);padding-top:calc(var(--h) + 40px);background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95),var(--c) 99.8%,#0000) 0 0/100% calc(var(--h) + 1px) no-repeat,linear-gradient(var(--c),var(--c)) 0 var(--h)/100% 100% no-repeat}
+.deep,#perjalanan,.end{position:relative;margin-top:calc(var(--h)*-1);padding-top:calc(var(--h) + 40px);background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95),var(--c) 99.8%,#0000) 0 0/100% calc(var(--h) + 1px) no-repeat,linear-gradient(var(--c),var(--d,var(--c))) 0 var(--h)/100% 100% no-repeat}
+.deep::before,#perjalanan::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--h)*2);pointer-events:none;background:radial-gradient(75% calc(var(--h)*3.95) at 50% calc(var(--h)*3.95),#0000 84%,#ff9a8424 96%,#ffc4b480 99.6%,#0000 99.9%)}
 #proyek,.deep,#perjalanan{padding-bottom:calc(var(--h) + 72px)}
 .sky{position:absolute;left:0;top:-76px;width:100%;height:calc(var(--h) + 76px);pointer-events:none}
-.deep{--c:#741525;--soft:#f5cfca;--line:#ffd9d24d}#perjalanan{--c:#b02430;--soft:#ffe9e5}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
-.skills>div{display:grid;gap:12px;align-content:start}
-.skills li{border-top:1px solid var(--line);padding-block:8px}
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid #ffffff59}
-.path li{position:relative;padding-top:28px;display:grid;gap:8px;align-content:start}
-.path li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#b02430;border:1px solid #fff}
-.path li:nth-child(-n+2)::before{background:#fff;box-shadow:0 0 0 6px #ffffff40}
+.deep{--c:#741525;--d:#4e0c1a;--soft:#f5cfca;--line:#ffd9d24d}#perjalanan{--c:#a3202d;--d:#7a1522;--soft:#ffe9e5}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.skills>div{position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;padding:clamp(24px,2.8vw,38px);border:1px solid #ffd9d226;border-radius:28px;background:linear-gradient(150deg,#1f0610a6,#1f061052)}
+.skills h3{font-size:clamp(25px,2.4vw,32px)}.skills .tek{margin-top:16px}
+/* Sepotong orbit di sudut tiap panel. */
+.skills>div::before,.skills>div::after{content:"";position:absolute;right:-90px;top:-110px;width:230px;height:230px;border-radius:50%;border:1px solid #ffd9d22e;background:radial-gradient(circle at 26% 82%,var(--hot) 3px,#0000 4px);pointer-events:none}.skills>div::after{right:-50px;top:-70px;width:150px;height:150px;background:none}
+/* Garis waktu: yang sekarang paling besar dan terang, makin lama makin kecil dan jauh. */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:60px 32px;margin-top:64px;background:linear-gradient(90deg,#fff,#ffffff1f) 0 0/100% 1px no-repeat}
+.path li{--u:40px;position:relative;padding-top:44px;display:grid;gap:10px;align-content:start}
+.path li::before{content:"";position:absolute;top:calc(var(--u)/-2);left:0;width:var(--u);height:var(--u);border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#f0cfc6 42%,#b0605a);box-shadow:0 0 0 8px #ffffff1a,0 0 34px #ffd9cc73}
+.path li:nth-child(n+3)::before{background:radial-gradient(circle at 32% 26%,#e58a80,#8a1f2c 55%,#4e0c1a);box-shadow:0 0 0 1px #ffd9d266}.path li:nth-child(3){--u:28px}.path li:nth-child(4){--u:18px}
+.path span{justify-self:start;padding:4px 13px;border:1px solid #ffffff59;border-radius:99px;font-size:14px;font-weight:600}.path li:nth-child(-n+2) span{border-color:var(--dawn);background:var(--dawn);color:var(--dark)}
 
 .end{--c:var(--dawn);color:var(--dark);text-align:center}.end h2{max-width:22ch}
 .end .btn{background:var(--dark);border-color:var(--dark);color:#fff}.end .btn.alt{background:none;color:var(--dark)}.end .btn.alt:hover{border-color:var(--dark);box-shadow:0 0 0 5px #1f061026}.end :focus-visible{outline-color:var(--dark)}
@@ -197,43 +209,45 @@ html:has(#visit[open]){overflow:hidden}
 .txt li::before{content:"";position:absolute;left:5px;top:14px;bottom:-14px;width:1px;background:linear-gradient(var(--hot),#ffd9d233)}.txt li:last-child::before{display:none}
 .txt li::after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:#2c0915;border:1px solid var(--hot);box-shadow:0 0 12px #ff8a7680}.txt li:first-child::after{background:var(--hot)}
 @supports(animation-timeline:view()){.data,.uji,.langit,#visit .ai,#visit .play{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+/* Panah gulir: hanya terlihat selama halaman detail masih di paling atas. */
+#gulir{position:absolute;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:54px;height:54px;margin-left:-27px;border:1px solid #ffd9d280;border-radius:50%;background:#2c0915f0;color:#fff;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .4s,visibility .4s,border-color .3s}#gulir.on{opacity:1;visibility:visible;transform:none}#gulir:hover{border-color:#fff}
+#gulir svg{display:block;margin:auto;animation:gulir 2s cubic-bezier(.6,0,.3,1) infinite}#gulir.jeda svg{animation-play-state:paused}@keyframes gulir{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+@media(max-width:900px){#gulir{box-shadow:0 14px 34px 30px #1f0610}}
 #visit .atas{opacity:var(--tutup,1);position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:12px 28px;padding:20px max(4vw,18px) 14px}
 #pulang{flex:none;background:#2c0915e6}
 #tujuan{display:flex;gap:4px;margin-left:auto;padding:4px;border:1px solid var(--line);border-radius:99px;background:#2c0915e6;overflow-x:auto;scrollbar-width:none}
 #tujuan button{flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:none;color:var(--soft);font:400 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}#tujuan button:hover{color:#fff}#tujuan button[aria-current]{background:var(--dawn);color:var(--dark)}#tujuan button:focus-visible{outline-offset:-4px}
-@media(max-width:900px){.stage,#visit .muka,.data{grid-template-columns:minmax(0,1fr)}#tempat{height:min(62vh,96vw);margin-inline:calc(-1*max(4vw,18px))}#visit .isi{background:linear-gradient(#1f061000 45%,#1f0610a6 78%)}#visit .atas{background:linear-gradient(#1f0610 72%,#1f061000)}}
+@media(max-width:900px){.stage,#visit .muka,.data{grid-template-columns:minmax(0,1fr)}#bola{height:min(62vh,96vw);margin-inline:calc(-1*max(4vw,18px))}#visit .isi{background:linear-gradient(#1f061000 45%,#1f0610a6 78%)}#visit .atas{background:linear-gradient(#1f0610 72%,#1f061000)}}
 @media(max-width:560px){.peta{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;background:none}.peta::before,.peta::after{display:none}#visit .peta li{padding:18px 0;border-top:1px solid #ffd9d240}#visit .isi{padding-top:148px}#visit .atas{flex-direction:column;align-items:start;padding-top:14px}#tujuan{max-width:100%;margin:0}}
 
-@media(max-width:900px){:root{--h:68px}.path{grid-template-columns:repeat(2,minmax(0,1fr));border:0}.path li{border-top:1px solid #ffffff59}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tek{grid-column:2}nav div{gap:18px}}
+@media(max-width:900px){:root{--h:68px}.skills>div::before{right:-64px;top:-84px;width:140px;height:140px}.skills>div::after{right:-40px;top:-60px;width:92px;height:92px}.path{grid-template-columns:repeat(2,minmax(0,1fr));background:none}.path li{border-top:1px solid #ffffff59}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tek{grid-column:2}nav div{gap:18px}}
 @media(max-width:680px){
 :root{--h:36px}nav a:not(.btn):not([href="#kontak"]){display:none}nav .btn span{display:none}
 .hero{background:linear-gradient(#0000 84%,var(--bg)),radial-gradient(110% 46% at 50% 76%,#6b1424 0,#3a0b18 55%,var(--bg) 100%)}
 .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
-.say{padding-top:108px;gap:20px}.say .btn{padding-inline:17px}.say p{font-size:16px}
-#orb{height:440px;min-height:0;margin-inline:-12px}
+.say{padding-top:108px;gap:20px}.say h1{font-size:min(14.6vw,76px)}.say .btn{padding-inline:17px}
+#potret{height:470px;min-height:0;margin-top:14px}#potret img{height:100%}.satelit{width:52px;height:52px;margin:-26px}
 .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
 .path,.old article,.ai ul{grid-template-columns:minmax(0,1fr)}.ai li,.ai li:first-child{padding:30px 0;background:linear-gradient(90deg,#0000,#ffd9d24d 20% 80%,#0000) 0 0/100% 1px no-repeat}.ai li:last-child{padding-bottom:0}.old .tek{grid-column:1}
-.path{border:0}.path li{border-top:1px solid #ffffff59}
 }
-@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#proyek">Langsung ke proyek</a>
 <nav aria-label="Navigasi utama"><div><b>Aji Pandean</b><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a><a href="#kontak">Kontak</a><a class="btn cv" href="CV-Aji-Pandean.pdf" download aria-label="Download CV"><span>Download&nbsp;</span>CV</a></div></nav>
 
 <header class="hero"><div class="wrap">
-<div class="say"><h1><span>Dari</span> <span>gagasan,</span> <br><span>menjadi</span> <br><span>kenyataan.</span></h1>
-<p>Aji Pandean. Software engineer di Djoin, Tech Founder di Leskoding.</p>
+<div class="say"><h1><span>Muhamad</span> <br><span>Aji Pandean</span> <br><span>Mertayasa</span></h1>
+<ul class="peran"><li><b>Software Engineer</b> di Djoin</li><li><b>Tech Founder</b> di Leskoding</li></ul>
 <div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5.500 8 10 12.500 14.500 8M3 17h14"/></svg>Download CV</a><a class="btn alt" href="#proyek">Jelajahi proyek</a></div></div>
-<div id="orb"></div>
+<div id="potret"><img src="aji.webp" width="900" height="1211" alt="Aji Pandean" fetchpriority="high"></div>
 </div><button id="pause"></button></header>
 
 <section class="facts" aria-label="Sekilas"><div class="wrap"><div><b>8 tahun</b>berkarya di GitHub, sejak 2018</div><div><b>4</b>fitur AI di dua produk, dari laporan siswa sampai Game Master</div><div><b>3</b>aplikasi Leskoding dalam satu platform</div><div><b>10</b>proyek, dari gerbang otomatis sampai game berbasis AI</div></div></section>
 
 <main>
-<div id="lintas"><div id="bola"></div></div>
 <section class="band" id="proyek"><div class="wrap"><div class="top"><h2>Pilih tantanganmu. Mungkin aku sudah pernah membangunnya.</h2></div>
-<div class="stage"><div id="tempat"></div><ul class="work" id="work"></ul></div><div class="old"><h3>Proyek awal, tempat semuanya bermula</h3><div id="rows"></div></div></div></section>
+<div class="stage"><div id="bola"></div><ul class="work" id="work"></ul></div><div class="old"><h3>Proyek awal, tempat semuanya bermula</h3><div id="rows"></div></div></div></section>
 
 <section class="band deep" id="keahlian"><div class="wrap"><div class="top"><h2>Dari database sampai layar, aku paham jalurnya</h2></div><div class="skills" id="skills"></div></div></section>
 
@@ -246,7 +260,7 @@ html:has(#visit[open]){overflow:hidden}
 
 <section class="band end" id="kontak"><div class="wrap"><h2>Punya ide yang menunggu dibangun?</h2><p>Proyek baru, kolaborasi, atau obrolan teknis, ceritakan saja. Aku siap menyimak.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Salin email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div></section>
 <footer><div class="wrap">Muhamad Aji Pandean Mertayasa, Bali, Indonesia</div></footer>
-<dialog id="visit" aria-labelledby="vjudul"><div class="isi" tabindex="-1"><div id="vdata"></div></div><div class="atas"><button class="btn alt" id="pulang">Kembali ke orbit</button><div id="tujuan" role="group" aria-label="Lokasi proyek"></div></div></dialog>
+<dialog id="visit" aria-labelledby="vjudul"><div class="isi" tabindex="-1"><div id="vdata"></div></div><div class="atas"><button class="btn alt" id="pulang">Kembali ke orbit</button><div id="tujuan" role="group" aria-label="Lokasi proyek"></div></div><button id="gulir" aria-label="Gulir ke bawah"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v23M3 18l8 8 8-8"/></svg></button></dialog>
 <div id="hint" aria-hidden="true">Geser</div>
 <div id="note" role="status"></div>
 
@@ -294,19 +308,37 @@ $('bola').innerHTML='<div id="raba"></div>'+now.map((p,i)=>`<button data-visit="
 $('tujuan').innerHTML=now.map(p=>`<button>${p.n}</button>`).join('');
 const pins=[...$('bola').querySelectorAll('button')];
 // Ikon teknologi: [id di logo/teknologi.svg, warna].
-const ikon={'Laravel':['laravel','#ff2d20'],'Filament':['filament','#e08a00'],'Next.js':['nextdotjs','#000'],'OpenAI API':['openai','#000'],'Docker':['docker','#2496ed'],'Go':['go','#00a0c4'],'VOICEVOX':['suara','#3f8f4f'],'SQLite':['sqlite','#0f5f8c'],'Flutter':['flutter','#027dfd'],'PostgreSQL':['postgresql','#4169e1'],'JavaScript':['javascript','#d0a800'],'FrankenPHP':['php','#777bb4'],'TypeScript':['typescript','#3178c6'],'Vite':['vite','#646cff'],'Scratch':['scratch','#4d97ff'],'Vue.js':['vuedotjs','#2fa373'],'GCP':['googlecloud','#4285f4'],'Blade':['kode','#ff2d20'],'React Native':['react','#149eca'],'Figma':['figma','#f24e1e'],'Node.js':['nodedotjs','#5fa04e'],'Express':['express','#000']};
+const ikon={'Laravel':['laravel','#ff2d20'],'Filament':['filament','#e08a00'],'Next.js':['nextdotjs','#000'],'OpenAI API':['openai','#000'],'Docker':['docker','#2496ed'],'Go':['go','#00a0c4'],'VOICEVOX':['suara','#3f8f4f'],'SQLite':['sqlite','#0f5f8c'],'Flutter':['flutter','#027dfd'],'PostgreSQL':['postgresql','#4169e1'],'JavaScript':['javascript','#d0a800'],'FrankenPHP':['php','#777bb4'],'TypeScript':['typescript','#3178c6'],'Vite':['vite','#646cff'],'Scratch':['scratch','#4d97ff'],'Vue.js':['vuedotjs','#2fa373'],'GCP':['googlecloud','#4285f4'],'Blade':['kode','#ff2d20'],'React Native':['react','#149eca'],'Figma':['figma','#f24e1e'],'Node.js':['nodedotjs','#5fa04e'],'Express':['express','#000'],'PHP':['php','#777bb4'],'MySQL':['basisdata','#00758f'],'Tailwind CSS':['tailwindcss','#06a5c4'],'Google Cloud Platform':['googlecloud','#4285f4'],'Caddy':['gembok','#1f88c0'],'Git':['git','#f03c2e'],'GitHub':['github','#181717']};
 const tek=s=>`<ul class="tek" aria-label="Teknologi">${s.split(', ').map(n=>`<li><svg style="color:${ikon[n][1]}" aria-hidden="true"><use href="logo/teknologi.svg#${ikon[n][0]}"/></svg>${n}</li>`).join('')}</ul>`;
 $('rows').innerHTML=old.map(p=>`<article><div><b>${p.t}</b><p class="when">${p.r}, ${p.d}</p></div><div><p>${p.l}</p></div>${tek(p.s)}</article>`).join('');
-$('skills').innerHTML=[['Backend','Fondasi rapi untuk produk yang akan tumbuh.',['Go','PHP dan Laravel','Node.js dan Express','PostgreSQL, MySQL, SQLite']],['Web','Desain yang tetap presisi setelah jadi kode.',['TypeScript, JavaScript','Next.js','Vue.js','Tailwind CSS, Figma']],['Mobile','Sekali tulis, jalan lintas platform.',['Flutter','React Native']],['Cloud dan AI','Siap rilis, dengan AI di tempat yang tepat.',['Google Cloud Platform','Docker, Caddy','OpenAI API','Git, GitHub']]].map(([h,p,l])=>`<div><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('skills').innerHTML=[['Backend','Fondasi rapi untuk produk yang akan tumbuh.','Go, PHP, Laravel, Node.js, Express, PostgreSQL, MySQL, SQLite'],['Web','Desain yang tetap presisi setelah jadi kode.','TypeScript, JavaScript, Next.js, Vue.js, Tailwind CSS, Figma'],['Mobile','Sekali tulis, jalan lintas platform.','Flutter, React Native'],['Cloud dan AI','Siap rilis, dengan AI di tempat yang tepat.','Google Cloud Platform, Docker, Caddy, OpenAI API, Git, GitHub']].map(([h,p,l])=>`<div><h3>${h}</h3><p>${p}</p>${tek(l)}</div>`).join('');
 
 
 const ease='cubic-bezier(.2,.8,.2,1)';
 
+// Tiga orbit ikon teknologi, terikat ke ukuran foto supaya wajah selalu bebas: [jari-jari x, jari-jari y, miring, tinggi pusat dari bawah foto, kecepatan, skala ikon, teknologi].
+const potret=$('potret'),foto=potret.querySelector('img'),orbit=[[330,50,-10,.31,1/15000,1,'Go, Laravel, PostgreSQL'],[300,48,-13,.48,1/18000,.9,'Next.js, Flutter'],[290,70,-16,.645,1/21000,.8,'OpenAI API, Docker']].map(([rx,ry,m,t,v,u,l])=>({rx,ry,m,t,v,u,l:l.split(', '),a:.3+t*3,c:Math.cos(m*Math.PI/180),d:Math.sin(m*Math.PI/180)}));
+for(const k of['blkg','dpn'])potret.insertAdjacentHTML('beforeend',`<svg class="edar ${k}" aria-hidden="true">${'<path/>'.repeat(orbit.length)}</svg>`);
+// Tiap teknologi jadi planet kecil dalam warna situs: [warna, ukuran, hiasan].
+const rona={anggur:['#3d1023','#ffe9e2'],tembaga:['#8a3f38','#fff1ec'],fajar:['#dcb3a8','#3d0c18']};
+const rupa={'Go':['fajar',1,'cincin'],'Laravel':['tembaga',.9],'PostgreSQL':['anggur',.96],'Next.js':['anggur',1,'bulan'],'Flutter':['tembaga',.94],'OpenAI API':['anggur',.96],'Docker':['tembaga',1]};
+const cincin=k=>`<path d="M-46 0A46 13 0 0 ${k} 46 0" transform="rotate(-18)" fill="none" stroke="#ffd9cc" stroke-width="1.3" opacity=".75"/>`;
+potret.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="garis"><stop stop-color="#ffb9a6" stop-opacity=".05"/><stop offset=".5" stop-color="#ffb9a6" stop-opacity=".38"/><stop offset="1" stop-color="#ffb9a6" stop-opacity=".05"/></linearGradient><radialGradient id="terang" cx=".64" cy=".68" r=".72"><stop offset=".55" stop-color="#ffd9cc" stop-opacity="0"/><stop offset="1" stop-color="#ffd9cc" stop-opacity=".42"/></radialGradient><radialGradient id="gelap" cx=".3" cy=".26" r=".9"><stop offset=".45" stop-color="#1f0610" stop-opacity="0"/><stop offset="1" stop-color="#1f0610" stop-opacity=".7"/></radialGradient></svg>');
+const planet=n=>{const[w,,b]=rupa[n],[isi,logo]=rona[w];return`<svg class="satelit" viewBox="-50 -50 100 100" aria-hidden="true">${b=='cincin'?cincin(1):''}<circle r="30" fill="${isi}"/><circle r="30" fill="url(#terang)"/><circle r="30" fill="url(#gelap)"/><svg x="-13" y="-14" width="26" height="26" fill="${logo}" color="${logo}"><use href="logo/teknologi.svg#${ikon[n][0]}"/></svg>${b=='cincin'?cincin(0):b=='bulan'?'<g class="bulan"><circle cx="40" r="2.800" fill="#ffd9cc"/></g>':''}</svg>`};
+for(const o of orbit)o.e=o.l.map(n=>{potret.insertAdjacentHTML('beforeend',planet(n));return potret.lastChild});
+// Kilau: [x%, y%, ukuran px, jeda s].
+potret.insertAdjacentHTML('beforeend',[[15,26,16,0],[84,19,18,3],[95,46,10,6]].map(([x,y,u,j])=>`<svg class="kilau" viewBox="0 0 24 24" width="${u}" height="${u}" style="left:${x}%;top:${y}%;animation-delay:${-j}s" aria-hidden="true"><path d="M12 0q1 11 12 12-11 1-12 12-1-11-12-12Q11 11 12 0z"/></svg>`).join(''));
+const garis=[...potret.querySelectorAll('.edar')].map(e=>e.children);
+const ukurOrbit=()=>{const w=potret.clientWidth,h=potret.clientHeight,T=Math.min(foto.clientHeight,foto.clientWidth*1211/900),r=potret.getBoundingClientRect(),k=Math.min(T/760,(innerWidth-r.x-w/2-(innerWidth>560?38:29))/335);
+orbit.forEach((o,i)=>{o.k=k;o.x=w/2;o.y=h-T*o.t;const x=o.rx*k*o.c,y=o.rx*k*o.d;garis.forEach((g,j)=>g[i].setAttribute('d',`M${o.x-x} ${o.y-y}A${o.rx*k} ${o.ry*k} ${o.m} 0 ${j?0:1} ${o.x+x} ${o.y+y}`))});edar(0)};
+// Ikon mengecil dan meredup saat lewat di belakang badan.
+const edar=dt=>{for(const o of orbit){o.a+=dt*o.v;o.e.forEach((e,i)=>{const a=o.a+i*Math.PI*2/o.e.length,z=Math.sin(a),x=o.rx*o.k*Math.cos(a),y=o.ry*o.k*z;e.style.transform=`translate(${o.x+x*o.c-y*o.d}px,${o.y+x*o.d+y*o.c}px) scale(${o.u*rupa[o.l[i]][1]*(.84+.16*z)})`;e.style.zIndex=z<0?-1:1;e.style.filter=`brightness(${Math.min(1,.86+.3*z)})`})}};
+ukurOrbit();new ResizeObserver(ukurOrbit).observe(potret);
 let lit=still?1:0,trip=false,last=0;
 // Bintang latar hero.
 document.querySelector('.hero').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" fill="#fff">${Array.from({length:80},(_,i)=>`<circle cx="${(Math.random()*1400).toFixed()}" cy="${(Math.random()*720).toFixed()}" r="${.5+i%4*.3}" opacity="${.14+i%4*.1}"/>`).join('')}</svg>`)}"),${getComputedStyle(document.querySelector('.hero')).backgroundImage}`;
 let paused=still;const label=()=>{$('pause').setAttribute('aria-label',paused?'Putar animasi':'Jeda animasi');$('pause').innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="${paused?'M5 2.500v13l10-6.500z':'M4 3h3.500v12H4zM10.500 3H14v12h-3.500z'}"/></svg>`};
-$('pause').hidden=still;$('pause').onclick=()=>{paused=!paused;label();};label();
+$('pause').hidden=still;$('pause').onclick=()=>{paused=!paused;label();$('potret').classList.toggle('jeda',paused)};label();
 
 // Bintang jatuh: dari kanan ke kiri, sejajar dengan elips cakrawala tiap bagian (75% lebar, 3.95 kali --h).
 const UP=76,skies=still?[]:['keahlian','perjalanan','kontak'].map(id=>{const c=document.createElement('canvas');c.className='sky';c.setAttribute('aria-hidden','true');$(id).prepend(c);return{c,g:c.getContext('2d'),on:false,list:[],next:1500}});
@@ -320,7 +352,7 @@ for(const m of list){m.x-=m.v*dt;const y=x=>UP+ry-(ry+m.up)*Math.sqrt(Math.max(0
 for(let i=0;i<28;i++){const a=m.x+m.len*i/28,b=m.x+m.len*(i+1)/28,f=1-i/28;g.globalAlpha=f*f*(.3+.65*m.z);g.strokeStyle=i<8?'#fff':'#ffd0c4';g.lineWidth=(.4+2.2*f)*m.z;g.beginPath();g.moveTo(a,y(a));g.lineTo(b,y(b));g.stroke()}
 g.globalAlpha=.28*m.z;g.fillStyle='#fff';g.beginPath();g.arc(m.x,y(m.x),5*m.z,0,7);g.fill();g.globalAlpha=.35+.65*m.z;g.beginPath();g.arc(m.x,y(m.x),1.9*m.z,0,7);g.fill()}
 k.list=list.filter(m=>m.x+m.len>0)};
-const tick=t=>{const dt=Math.min(t-last,50);last=t;if(!paused&&(ship||gagal))lit=Math.min(1,lit+dt/2200);if(tampak&&!trip)panggung(dt);if(!paused&&!trip)for(const k of skies)if(k.on)shoot(k,dt);requestAnimationFrame(tick)};
+const tick=t=>{const dt=Math.min(t-last,50);last=t;if(!paused&&tiba>.05&&(ship||gagal))lit=Math.min(1,lit+dt/2200);if(tampak&&!trip)panggung(dt);if(!paused&&!trip&&scrollY<innerHeight)edar(dt);if(!paused&&!trip)for(const k of skies)if(k.on)shoot(k,dt);requestAnimationFrame(tick)};
 if(!still)requestAnimationFrame(tick);
 
 // Muncul halus saat digulir. Isi tetap terlihat walau animasi tidak berjalan.
@@ -379,13 +411,8 @@ let ship=null,load=null,from=null,gagal=false,step=0,di=0,yaw=-2.2,miring=.25,fo
 const mix=(a,b,k)=>a+(b-a)*k,ruas=(k,a,b)=>halus(Math.min(1,Math.max(0,(k-a)/(b-a)))),RENDAH=.17,DEPAN=.3;
 // Titik api kamera dalam piksel, dan jarak yang membuat planet tampak beradius R piksel.
 const api=()=>innerHeight/2/Math.tan(Math.PI*25/180),jauh=R=>Math.hypot(1,api()/R),jari=()=>Math.min(bola.clientWidth,bola.clientHeight)*.35;
-// Jalur planet: menempel di layar lewat position:sticky, skrip hanya menggeser ke samping dan mengubah ukuran.
-const lintas=$('lintas'),orb=$('orb'),jalur={dx:0,dy:0,besar:1,dari:0,sampai:1};let tiba=1,skala=1;
-const ukur=()=>{const m=lintas.parentElement.getBoundingClientRect(),o=orb.getBoundingClientRect(),t=$('tempat').getBoundingClientRect(),y=scrollY,ho=o.y+o.height/2+y,ht=t.y+t.height/2+y,c=Math.min(ho,innerHeight*.52),akhir=$('proyek').getBoundingClientRect().top+y-96;
-lintas.style.cssText=`left:${t.x-m.x}px;top:${ho-t.height/2-m.y-y}px;width:${t.width}px;height:${akhir+c-ho+t.height}px`;bola.style.height=t.height+'px';bola.style.top=c-t.height/2+'px';
-Object.assign(jalur,{dx:o.x+o.width/2-t.x-t.width/2,besar:Math.min(o.width*.46,o.height*.37)/(Math.min(t.width,t.height)*.35),dy:ht-akhir-c,dari:ho-c,sampai:akhir});panggung(0)};
-const geserPlanet=()=>{let p=Math.min(1,Math.max(0,(scrollY-jalur.dari)/(jalur.sampai-jalur.dari)));if(still)p=p>.5?1:0;const e=ruas(p,0,1);skala=mix(jalur.besar,1,e);tiba=ruas(p,.72,1);
-bola.style.transform=`translate(${jalur.dx*(1-e)}px,${jalur.dy*e}px) scale(${skala})`;bola.style.opacity=1-.68*ruas(p,.12,.4)*(1-ruas(p,.62,.9))};
+// Cincin dan label muncul saat planet masuk ke layar.
+let tiba=1;const hitungTiba=()=>{if(still)return;const r=bola.getBoundingClientRect();tiba=ruas((innerHeight-r.top)/r.height,.35,.85)};
 // Ponsel: tekstur dan titik lebih sedikit, dan 30 gambar per detik selama planet hanya berputar pelan.
 const kecil=matchMedia('(pointer:coarse)').matches||innerWidth<700;let sisa=0;const hemat=dt=>{sisa+=dt;if(kecil&&sisa<30)return 0;dt=sisa;sisa=0;return dt};
 const buildShip=async()=>{const T=await lib(),cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
@@ -410,7 +437,7 @@ const siapkan=()=>load||=buildShip().then(s=>{ship=s;if(!dlg.open){bola.prepend(
 
 // Panggung: planet berputar pelan, lalu menoleh ke lokasi yang disorot di daftar.
 const hadap=i=>{const[x,y,z]=lokasi[i];return[-Math.atan2(x,z),Math.asin(y)]};
-const panggung=dt=>{geserPlanet();if(!tarik){if(fokus>=0){const[a,b]=hadap(fokus),k=still?1:1-Math.exp(-dt/300);yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k;miring+=(b-miring)*k}else if(!paused&&!still){yaw+=dt*.00009;miring+=(.2-miring)*(1-Math.exp(-dt/3000))}}
+const panggung=dt=>{hitungTiba();if(!tarik){if(fokus>=0){const[a,b]=hadap(fokus),k=still?1:1-Math.exp(-dt/300);yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k;miring+=(b-miring)*k}else if(!paused&&!still){yaw+=dt*.00009;miring+=(.2-miring)*(1-Math.exp(-dt/3000))}}
 const f=api(),r=jauh(jari()),cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(miring),sx=Math.sin(miring);
 pins.forEach((e,i)=>{const[a,b,c]=lokasi[i].map(v=>v*1.09),x=a*cy+c*sy,d=c*cy-a*sy,y=b*cx-d*sx,z=b*sx+d*cx,s=f/(r-z),o=tiba*Math.min(1,Math.max(0,(z-.12)*5));e.style.transform=`translate(-50%,-50%) translate(${x*s}px,${-y*s-14}px)`;e.style.opacity=o;e.style.visibility=o?'':'hidden'});
 if(ship&&!dlg.open){Object.assign(ship,{r,b:0,ox:0,oy:0,tutup:0,cincin:tiba,q:ship.arah(yaw,miring)});if(dt&&lit==1&&!tarik&&fokus<0&&!(dt=hemat(dt)))return;ship.draw(dt,bola.clientWidth,bola.clientHeight)}};
@@ -420,12 +447,13 @@ e.addEventListener('click',e=>{const b=e.target.closest('[data-visit]');if(b&&!(
 bola.addEventListener('pointerdown',e=>{tarik=[e.clientX,e.clientY,yaw,miring];geser=0});$('work').addEventListener('pointerdown',()=>{geser=0});
 addEventListener('pointermove',e=>{if(!tarik)return;const x=e.clientX-tarik[0],y=e.clientY-tarik[1];geser=Math.max(geser,Math.hypot(x,y));if(geser>6&&fokus>=0)sorot(-1);yaw=tarik[2]+x*.006;miring=Math.max(-.7,Math.min(.7,tarik[3]+y*.004));if(still)panggung(0)});
 for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{tarik=null});
-const ro=new ResizeObserver(ukur);for(const e of[document.body,orb,$('tempat')])ro.observe(e);addEventListener('resize',ukur);if(still)addEventListener('scroll',()=>panggung(0));
+new ResizeObserver(()=>panggung(0)).observe(bola);
 // Label "Geser" mengikuti tetikus di atas planet sampai pengunjung pernah memutarnya; matahari ikut bergeser sedikit.
 let hafal=false;const raba=$('raba');bola.addEventListener('pointermove',e=>{if(geser>40)hafal=true;$('hint').style.translate=`${e.clientX}px ${e.clientY}px`;$('hint').classList.toggle('on',e.pointerType=='mouse'&&!hafal&&!tarik&&e.target==raba);
 if(e.pointerType=='mouse'&&!still){const r=raba.getBoundingClientRect();ship?.aim.set((e.clientX-r.x)/r.width*1.1-.9,.95-(e.clientY-r.y)/r.height*.8,.62)}});bola.addEventListener('pointerleave',()=>{$('hint').classList.remove('on');ship?.aim.set(-.5,.6,.62)});
 new IntersectionObserver(e=>{tampak=e[0].isIntersecting}).observe(bola);
-siapkan().catch(()=>{gagal=true;bola.classList.add('gagal')});
+// Planet dimuat setelah hero selesai tampil.
+addEventListener('load',()=>setTimeout(()=>siapkan().catch(()=>{gagal=true;bola.classList.add('gagal')}),300));
 
 // Ajakan Journey Logs. Titiknya mengikuti bentuk Centaurus di situsnya; bintang terakhir (Pi Centauri) menyala.
 const cen=[[347,266],[417,246],[494,132],[559,215],[653,128],[560,228],[549,312],[600,414],[486,558],[557,536],[760,344],[793,372],[842,392],[827,417],[876,560],[932,492]];
@@ -443,10 +471,12 @@ v.muted=true;if(!still&&!paused)new IntersectionObserver(x=>{x[0].isIntersecting
 $('ikut').onclick=()=>{u.scrollIntoView({behavior:still?'auto':'smooth'});u.focus({preventScroll:true})}};
 const fill=i=>{di=i;const p=now[i],n=now[(i+1)%now.length];$('vdata').innerHTML=`<div class="muka"><div class="kepala"><p class="when">${p.r}, ${p.d}</p><h2 id="vjudul">${p.t}</h2><p class="tag">${p.h}</p>${tek(p.s)}<div class="row">${p.go?`<a class="btn" href="${p.go[3]}" target="_blank" rel="noopener">${p.go[2]}</a>`:p.u?`<a class="btn" href="${gh+p.u}" target="_blank" rel="noopener">Buka di GitHub</a>`:p.uji?'<button class="btn" id="ikut">Ikut jadi tester</button>':''}<button class="btn alt" id="lanjut">Lanjut ke ${n.n}</button></div></div><ul class="peta">${p.v.map(([h,t,f])=>`<li><span class="besar">${f}</span><b>${h}</b>${t}</li>`).join('')}</ul></div>
 <div class="data"><div class="art"><svg viewBox="0 0 640 360" role="img" aria-label="Ilustrasi ${p.t}">${art[p.a]}</svg></div><ul class="txt">${p.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>${p.uji?ajakan:''}${p.ai?`<div class="ai"><h4>${p.a=='les'?'AI di balik layar kelas':'AI yang memimpin cerita'}</h4><ul>${p.ai.map(([h,t],i)=>`<li><svg viewBox="0 0 240 130" preserveAspectRatio="xMinYMid" aria-hidden="true">${aiArt[p.a][i]}</svg><b>${h}</b>${t}</li>`).join('')}</ul></div>`:''}${p.a=='star'?langit(p.go):p.go?`<div class="play"><div><h4>${p.go[0]}</h4><p>${p.go[1]}</p></div><a class="btn" href="${p.go[3]}" target="_blank" rel="noopener">${p.go[2]}</a></div>`:''}`;
-$('lanjut').onclick=()=>hop((i+1)%now.length);if(p.uji)siapUji();isi.scrollTop=0;$('vdata').classList.toggle('jeda',paused);if(still||paused)$('vdata').querySelector('svg').pauseAnimations()};
+$('lanjut').onclick=()=>hop((i+1)%now.length);if(p.uji)siapUji();isi.scrollTop=0;for(const e of['vdata','gulir'])$(e).classList.toggle('jeda',paused);if(still||paused)$('vdata').querySelector('svg').pauseAnimations()};
 const tuju=i=>{dlg.style.setProperty('--p',now[i].c);[...$('tujuan').children].forEach((b,j)=>{if(j==i){b.setAttribute('aria-current','true');b.scrollIntoView({block:'nearest',inline:'center'})}else b.removeAttribute('aria-current')})};
-const show=()=>{isi.style.visibility='';if(!still)[...dlg.querySelectorAll('.kepala>*,.peta>li')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*70,easing:ease,fill:'backwards'}))};
-const hide=()=>{if(isi.style.visibility)return;isi.style.visibility='hidden';if(!still)isi.animate([{opacity:1,visibility:'visible',transform:'none'},{opacity:0,visibility:'visible',transform:'translateY(-22px)'}],{duration:380,easing:'ease-in'})};
+const panah=()=>$('gulir').classList.toggle('on',!isi.style.visibility&&isi.scrollTop<40&&isi.scrollHeight-isi.clientHeight>80);isi.addEventListener('scroll',panah,{passive:true});
+$('gulir').onclick=()=>{isi.focus({preventScroll:true});isi.scrollBy({top:isi.clientHeight*.7,behavior:still?'auto':'smooth'})};
+const show=()=>{isi.style.visibility='';panah();if(!still)[...dlg.querySelectorAll('.kepala>*,.peta>li')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*70,easing:ease,fill:'backwards'}))};
+const hide=()=>{if(isi.style.visibility)return;isi.style.visibility='hidden';panah();if(!still)isi.animate([{opacity:1,visibility:'visible',transform:'none'},{opacity:0,visibility:'visible',transform:'translateY(-22px)'}],{duration:380,easing:'ease-in'})};
 // Jalankan satu gerakan kamera; perintah baru membatalkan yang lama dan berangkat dari posisi terakhir.
 const sail=(gerak,ms)=>new Promise(done=>{const me=++step,t0=performance.now();let l=t0,ok=false;const f=t=>{if(me!=step||!dlg.open)return;const k=still?1:Math.min(1,Math.max(0,(t-t0)/ms));if(!ok)gerak(k);const dt=ok?hemat(t-l):t-l;if(!ok||dt)ship.draw(Math.max(0,Math.min(dt,60)));l=t;if(k==1&&!ok){ok=true;done()}if(!still)requestAnimationFrame(f)};f(t0)});
 const tinggi=(a,b,k)=>1+Math.exp(mix(Math.log(a-1),Math.log(b-1),k));
@@ -459,8 +489,8 @@ return k=>{const n=Math.sin(Math.PI*k)**2;ship.q.copy(q0).premultiply(a.setFromA
 // Pulang: kebalikannya, berakhir persis di planet tempat kunjungan dimulai.
 const naik=()=>{const{r,b,ox,oy,tutup}=ship,q0=ship.q.clone(),e=asal();ship.cincin=e.cincin;
 return k=>{const a=ruas(k,0,1);ship.q.slerpQuaternions(q0,e.q,ruas(k,.1,1));ship.r=tinggi(r,e.r,a);ship.b=mix(b,0,ruas(k,0,.62));ship.ox=mix(ox,e.ox,ruas(k,.3,1));ship.oy=mix(oy,e.oy,ruas(k,.3,1));ship.tutup=tutup*(1-ruas(k,.62,1))}};
-const asal=()=>{const r=bola.getBoundingClientRect();return{q:ship.arah(yaw,miring),r:jauh(jari()*skala),b:0,ox:r.x+r.width/2-innerWidth/2,oy:r.y+r.height/2-innerHeight/2,cincin:tiba}};
-const visit=async(i,el)=>{if(dlg.open)return;from=el;trip=true;$('hint').classList.remove('on');ship?.aim.set(-.5,.6,.62);isi.style.visibility='hidden';dlg.style.setProperty('--sky',0);dlg.style.setProperty('--tutup',0);dlg.showModal();fill(i);tuju(i);$('pulang').focus({preventScroll:true});
+const asal=()=>{const r=bola.getBoundingClientRect();return{q:ship.arah(yaw,miring),r:jauh(jari()),b:0,ox:r.x+r.width/2-innerWidth/2,oy:r.y+r.height/2-innerHeight/2,cincin:tiba}};
+const visit=async(i,el)=>{if(dlg.open)return;from=el;trip=true;$('hint').classList.remove('on');ship?.aim.set(-.5,.6,.62);isi.style.visibility='hidden';panah();dlg.style.setProperty('--sky',0);dlg.style.setProperty('--tutup',0);dlg.showModal();fill(i);tuju(i);$('pulang').focus({preventScroll:true});
 try{await Promise.race([siapkan(),new Promise((_,no)=>setTimeout(no,3000))])}catch{}if(!dlg.open)return;if(!ship){dlg.style.setProperty('--sky',1);dlg.style.setProperty('--tutup',1);return show()}
 Object.assign(ship,asal(),{tutup:0});dlg.prepend(ship.cv);ship.draw(0);
 // Label di planet memudar di atas kanvas, tidak hilang mendadak.
