@@ -4,12 +4,12 @@
 <meta name="claude:search" content="Personal portfolio of Aji Pandean, a software engineer in Bali. Visitors can spin a 3D planet of projects, land on each project to see its details, open the code on GitHub, copy the email address, and download the CV as a PDF. The look is futuristic: black and blue space with a sunrise. Also known as a profile page or online resume.">
 <meta name="description" content="Aji Pandean, software engineer and Tech Founder in Bali. Turning ideas into reality.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.js":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js"},"integrity":{"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js":"sha384-2o6Brc+6k9FL4RKEg+Vu8Go3AJDwxyDwy786tCvLULIju/uivk9dVjFze1elAFor","https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js":"sha384-xC/gdq0/L1f2KDPCT9xBvgfu2mVvrdP+uVwZlsOW4A4XobpdhQWNE/iNWNMyAr6d"}}</script>
 <style>
-:root{--bg:#05070f;--panel:#0a1226;--ink:#eef4ff;--soft:#a9bbdc;--line:#b8d0ff26;--red:#2f6df0;--hot:#7db4ff;--dawn:#dfeaff;--dark:#05070f;--h:104px}
+:root{--bg:#05070f;--panel:#0a1226;--ink:#eef4ff;--soft:#a9bbdc;--line:#b8d0ff26;--red:#2f6df0;--hot:#7db4ff;--dawn:#dfeaff;--dark:#05070f;--h:104px;--lebur:240px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -33,16 +33,19 @@ a{color:inherit;text-underline-offset:5px}
 
 nav{position:sticky;top:12px;z-index:20;height:0}
 nav div{max-width:1200px;width:calc(100% - 28px);margin:auto;display:flex;align-items:center;gap:28px;min-height:60px;padding:7px 8px 7px 24px;border:1px solid var(--line);border-radius:99px;background:#0a1226fa}
-nav b{font-weight:600;margin-right:auto}
+/* Nama di navbar: galaksi kecil dan huruf tebal bercahaya seperti nama di hero. */
+nav b{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:18px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
+nav b span{padding-block:.1em;background:linear-gradient(100deg,#fff 15%,#dbe7ff 50%,#86aef5);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav b svg{flex:none;overflow:visible}nav b svg g g{animation:orbit 28s linear infinite}body:has(#potret.jeda) nav b svg g g{animation-play-state:paused}
 nav a:not(.btn){position:relative;text-decoration:none;color:var(--soft);padding-block:10px;font-size:15px;transition:color .3s}nav a:not(.btn):hover,nav a[aria-current]{color:#fff}
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--hot);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}nav a:not(.btn):hover::after,nav a[aria-current]::after{transform:none}
 nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 
-/* Galaksi spiral mengelilingi nama. --R: jari-jari ruang teks, --cy: pusat galaksi dari atas. */
-.hero{--R:min(252px,28.5vh,37vw);--cy:calc(88px + var(--R)*1.25);position:relative;overflow:hidden;background:radial-gradient(calc(var(--R)*2.1) calc(var(--R)*1.15) at 50% var(--cy),#4a5fe02e,#5a3fc01c 48%,#0000),radial-gradient(75% 74% at 50% 46%,#0a1c48 0,#070f26 50%,var(--bg) 86%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hero.tarik{cursor:grabbing}
+/* Galaksi spiral mengelilingi nama. --R: jari-jari ruang teks, --cy: pusat galaksi dari atas, --lebur: seberapa jauh hero memudar ke belakang statistik. */
+.hero{--R:min(252px,28.5vh,37vw);--cy:calc(88px + var(--R)*1.25);position:relative;overflow:hidden;padding-bottom:var(--lebur);margin-bottom:calc(var(--lebur)*-1);background:linear-gradient(#0000 45%,#05070f38 58%,#05070f94 72%,#05070fdb 86%,var(--bg) 97%),radial-gradient(calc(var(--R)*2.1) calc(var(--R)*1.15) at 50% var(--cy),#4a5fe02e,#5a3fc01c 48%,#0000),radial-gradient(75% 74% at 50% 46%,#0a1c48 0,#070f26 50%,var(--bg) 86%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hero.tarik{cursor:grabbing}
 .hero .wrap{min-height:max(calc(var(--cy) + var(--R)*1.08 + 146px),min(900px,100vh))}
 #potret{position:absolute;inset:0}
-#potret canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}
+#potret canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 52%,#000000c7 66%,#00000073 79%,#0000002e 90%,#0000);mask-image:linear-gradient(#000 52%,#000000c7 66%,#00000073 79%,#0000002e 90%,#0000)}
 #potret.polos{background:radial-gradient(calc(var(--R)*2.6) calc(var(--R)*1.5) at 50% var(--cy),#0000 34%,#5b86ff4d 58%,#0000)}
 .ukur{position:absolute;left:0;top:var(--cy);width:var(--R);height:0}
 .say{text-align:center;pointer-events:none}.say a{pointer-events:auto}
@@ -64,7 +67,7 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 
 #hint{position:fixed;left:0;top:0;z-index:15;display:grid;place-items:center;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--dawn);color:var(--dark);font-size:14px;font-weight:600;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s cubic-bezier(.2,.8,.2,1),translate .18s ease-out}#hint.on{opacity:1;scale:1}
-#pause{position:absolute;right:max(4vw,18px);bottom:18px;z-index:7;width:46px;height:46px;border:1px solid #ffffff59;border-radius:50%;background:#0a1226f0;color:#fff;cursor:pointer;transition:border-color .3s}#pause:hover{border-color:#fff}#pause svg{display:block;margin:auto}
+#pause{position:absolute;right:max(4vw,18px);bottom:calc(var(--lebur) + 18px);z-index:7;width:46px;height:46px;border:1px solid #ffffff59;border-radius:50%;background:#0a1226f0;color:#fff;cursor:pointer;transition:border-color .3s}#pause:hover{border-color:#fff}#pause svg{display:block;margin:auto}
 
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;padding-top:44px}
 .facts .wrap div{padding-left:22px;border-left:1px solid;border-image:linear-gradient(#7db4ff99,#7db4ff00) 1;color:var(--soft)}
@@ -150,7 +153,7 @@ nav .btn{gap:0}
 .tek svg{flex:none;width:32px;height:32px;padding:7px;border-radius:50%;background:#f7faff;fill:currentColor;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.tek li:hover svg{transform:scale(1.12) rotate(-8deg)}
 .old .tek{align-content:start}
 .old{margin-top:64px}
-.old h3{margin-bottom:18px}
+.old h3{text-wrap:balance;margin-bottom:18px}
 .old article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.8fr);gap:8px 32px;padding-block:22px;border-top:1px solid var(--line)}
 .old b{font-weight:400;font-size:18px;line-height:1.35;display:block}
 .old b{transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}.old article:hover b{color:var(--hot);transform:translateX(8px)}
@@ -170,13 +173,21 @@ body:has(#potret.jeda) #proyek::before,body:has(#potret.jeda) #proyek::after,bod
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .skills>div{position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;padding:clamp(24px,2.8vw,38px);border:1px solid #b8d0ff26;border-radius:28px;background:linear-gradient(150deg,#05070fa6,#05070f52)}
 .skills h3{font-size:clamp(25px,2.4vw,32px)}.skills .tek{margin-top:16px}
-/* Sepotong orbit di sudut tiap panel. */
-.skills>div::before,.skills>div::after{content:"";position:absolute;right:-90px;top:-110px;width:230px;height:230px;border-radius:50%;border:1px solid #b8d0ff2e;background:radial-gradient(circle at 26% 82%,var(--hot) 3px,#0000 4px);pointer-events:none}.skills>div::after{right:-50px;top:-70px;width:150px;height:150px;background:none}
-/* Garis waktu: yang sekarang paling besar dan terang, makin lama makin kecil dan jauh. */
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:60px 32px;margin-top:64px;background:linear-gradient(90deg,#fff,#ffffff1f) 0 0/100% 1px no-repeat}
-.path li{position:relative;padding-top:50px;display:grid;gap:10px;align-content:start}
-/* Fase bulan: sabit di awal perjalanan, purnama di posisi sekarang. --t: terang pendarnya. */
-.fase{position:absolute;top:-29px;left:0;width:58px;height:58px;border-radius:50%;box-shadow:0 0 44px rgb(207 224 255/var(--t))}
+/* Langit malam di atas tiap panel: garis rasinya tergambar dan bintangnya menyala saat terlihat (.terbit). */
+.rasi{--pinggir:clamp(24px,2.8vw,38px);display:block;width:calc(100% + var(--pinggir)*2);margin:calc(var(--pinggir)*-1) calc(var(--pinggir)*-1) 0;fill:#eef4ff;-webkit-mask-image:linear-gradient(#000 86%,#0000);mask-image:linear-gradient(#000 86%,#0000)}
+.kisi{fill:none;stroke:#8fb6ff;stroke-opacity:.1;stroke-width:.7}.garisnya{fill:none;stroke:#a9c8ff;stroke-width:1.1;stroke-opacity:.75;stroke-linejoin:round;stroke-dasharray:1;animation:tarik 2.6s .2s cubic-bezier(.5,0,.3,1) both;transition:stroke-opacity .4s}
+.bin{animation:terbit .9s calc(.2s + var(--i)*.22s) both}.rasi text{fill:#b9cdf2;font-size:11.5px}.rasi .nama{fill:#fff;font-size:13px;font-weight:600}
+.rasi:not(.terbit) *,body:has(#potret.jeda) .rasi .nyala{animation-play-state:paused}.skills>div:hover .garisnya{stroke-opacity:1}
+@keyframes tarik{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes terbit{from{opacity:0}}
+/* Lintasan bulan: dari sabit di awal perjalanan (kanan) naik ke purnama di posisi sekarang (kiri). --s: ukuran bulan, --y: tinggi pusatnya, --t: terang pendarnya. */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.path li{--s:140px;--y:78px;--t:.75;position:relative;padding-top:268px;display:grid;gap:10px;align-content:start}
+.path li:nth-child(2){--s:124px;--y:89px;--t:.5}.path li:nth-child(3){--s:112px;--y:122px;--t:.3}.path li:nth-child(4){--s:100px;--y:176px;--t:.14}
+.path li::before{content:"";position:absolute;left:calc(var(--s)/2);top:calc(var(--y) + var(--s)/2 + 12px);height:calc(244px - var(--y) - var(--s)/2);width:1px;background:linear-gradient(#cfe0ff80,#cfe0ff1f)}
+.fase{position:absolute;top:calc(var(--y) - var(--s)/2);left:0;width:var(--s);height:var(--s);border-radius:50%;box-shadow:0 0 calc(var(--s)*.5) rgb(207 224 255/var(--t)),0 0 calc(var(--s)*1.3) rgb(125 180 255/calc(var(--t)*.55))}
+.lintas{position:relative;height:260px;margin:44px 0 -260px;pointer-events:none}.lintas>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.lintas .kecil{position:absolute;width:20px;height:20px;translate:-50% -50%}
+.lintas{animation:lintas 2.6s cubic-bezier(.4,0,.3,1) both paused}.lintas.mulai{animation-play-state:running}@keyframes lintas{from{clip-path:inset(-20px -20px -20px 100%)}to{clip-path:inset(-20px)}}
 .path span{justify-self:start;padding:4px 13px;border:1px solid #ffffff59;border-radius:99px;font-size:14px;font-weight:600}.path li:nth-child(-n+2) span{border-color:var(--dawn);background:var(--dawn);color:var(--dark)}
 
 /* Kontak: matahari terbit, cahayanya naik ke bagian di atasnya. */
@@ -235,20 +246,22 @@ html:has(#visit[open]){overflow:hidden}
 @media(max-width:900px){.stage,#visit .muka,.data{grid-template-columns:minmax(0,1fr)}#bola{height:min(62vh,96vw);margin-inline:calc(-1*max(4vw,18px))}#visit .isi{background:linear-gradient(#05070f00 45%,#05070fa6 78%)}#visit .atas{background:linear-gradient(#05070f 72%,#05070f00)}}
 @media(max-width:560px){.peta{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;background:none}.peta::before,.peta::after{display:none}#visit .peta li{padding:18px 0;border-top:1px solid #b8d0ff40}#visit .isi{padding-top:148px}#visit .atas{flex-direction:column;align-items:start;padding-top:14px}#tujuan{max-width:100%;margin:0}}
 
-@media(max-width:900px){:root{--h:68px}.skills>div::before{right:-64px;top:-84px;width:140px;height:140px}.skills>div::after{right:-40px;top:-60px;width:92px;height:92px}.path{grid-template-columns:repeat(2,minmax(0,1fr));background:none}.path li{border-top:1px solid #ffffff59}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tek{grid-column:2}nav div{gap:18px}}
+@media(max-width:1000px){.rasi text{font-size:15px}.rasi .nama{font-size:17px}}
+@media(max-width:900px){:root{--h:68px}.lintas{display:none}.path{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:40px}.path li:nth-child(n){--s:104px;--y:52px;padding:0 0 0 136px;min-height:104px}.path li::before{height:auto;bottom:-36px}.path li:last-child::before{content:none}.old article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.old .tek{grid-column:2}nav div{gap:18px}}
 @media(max-width:680px){
 :root{--h:36px}nav a:not(.btn):not([href="#kontak"]){display:none}nav .btn span{display:none}
 .hero{--R:39vw;--cy:calc(92px + var(--R)*1.25)}.hero .wrap{min-height:calc(var(--cy) + var(--R)*1.08 + 168px)}.say .btn{padding-inline:13px}
 #proyek{padding-bottom:210px}#proyek::before,#proyek::after{left:-50%;right:-50%;height:250px}
 .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-.path,.old article,.ai ul{grid-template-columns:minmax(0,1fr)}.ai li,.ai li:first-child{padding:30px 0;background:linear-gradient(90deg,#0000,#b8d0ff4d 20% 80%,#0000) 0 0/100% 1px no-repeat}.ai li:last-child{padding-bottom:0}.old .tek{grid-column:1}
+.path li:nth-child(n){--s:76px;--y:38px;padding-left:96px}.old article,.ai ul{grid-template-columns:minmax(0,1fr)}.ai li,.ai li:first-child{padding:30px 0;background:linear-gradient(90deg,#0000,#b8d0ff4d 20% 80%,#0000) 0 0/100% 1px no-repeat}.ai li:last-child{padding-bottom:0}.old .tek{grid-column:1}
 }
+@media(max-width:374px){.facts .wrap{column-gap:20px}.facts .wrap div{padding-left:16px}.facts b{font-size:34px;white-space:nowrap}nav div{gap:12px;padding-left:16px}nav b{gap:7px;font-size:16px}nav b svg{width:26px}nav .btn{padding-inline:16px}.say .row{gap:8px}.say .btn{padding-inline:9px;font-size:14px}}
 @media(max-width:900px){.end .wrap{grid-template-columns:minmax(0,1fr);text-align:center}.ajak{justify-items:center;padding-bottom:8px}.ajak .row,.end .links{justify-content:center}.aku{--w:min(300px,72vw)}}
 @media(max-width:680px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#proyek">Skip to projects</a>
-<nav aria-label="Main navigation"><div><b>Aji Pandean</b><a href="#proyek">Projects</a><a href="#keahlian">Skills</a><a href="#perjalanan">Journey</a><a href="#kontak">Contact</a><a class="btn cv" href="CV-Aji-Pandean.pdf" download aria-label="Download CV"><span>Download&nbsp;</span>CV</a></div></nav>
+<nav aria-label="Main navigation"><div><b><svg width="32" height="32" viewBox="-16 -16 32 32" fill="none" stroke-linecap="round" aria-hidden="true"><defs><radialGradient id="inti-nav"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#dbe7ff"/><stop offset="1" stop-color="#5b8dff" stop-opacity="0"/></radialGradient><radialGradient id="lengan" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="16"><stop offset=".1" stop-color="#fff"/><stop offset=".6" stop-color="#7db4ff"/><stop offset="1" stop-color="#2f6df0" stop-opacity=".35"/></radialGradient></defs><g transform="rotate(-24) scale(1 .6)"><g><path id="lengan-a" d="M2 0C3-6 11-7 13 0 14.500 7 8 14 0 14.500" stroke="url(#lengan)" stroke-width="2.600"/><use href="#lengan-a" transform="rotate(180)"/><circle cx="-8" cy="7" r="1" fill="#cfe0ff"/><circle cx="8" cy="-10" r=".9" fill="#cfe0ff"/></g></g><circle r="6" fill="url(#inti-nav)"/></svg><span>Aji Pandean</span></b><a href="#proyek">Projects</a><a href="#keahlian">Skills</a><a href="#perjalanan">Journey</a><a href="#kontak">Contact</a><a class="btn cv" href="CV-Aji-Pandean.pdf" download aria-label="Download CV"><span>Download&nbsp;</span>CV</a></div></nav>
 
 <header class="hero"><div id="potret" aria-hidden="true"><canvas></canvas><i class="ukur"></i></div><div class="wrap">
 <div class="say"><div class="inti"><h1><span>Muhamad</span> <br><span>Aji Pandean</span> <br><span>Mertayasa</span></h1>
@@ -259,19 +272,19 @@ html:has(#visit[open]){overflow:hidden}
 <section class="facts" aria-label="At a glance"><div class="wrap"><div><b>8 years</b>building on GitHub, since 2018</div><div><b>4</b>AI features in two products, from student reports to a Game Master</div><div><b>3</b>Leskoding apps on one platform</div><div><b>10</b>projects, from an automatic gate to an AI-driven game</div></div></section>
 
 <main>
-<section class="band" id="proyek"><div class="wrap"><div class="top"><h2>Pick your challenge. I may have already built it.</h2></div>
-<div class="stage"><div id="bola"></div><ul class="work" id="work"></ul></div><div class="old"><h3>Early projects, where it all began</h3><div id="rows"></div></div></div></section>
+<section class="band" id="proyek"><div class="wrap"><div class="top"><h2>Worlds I've built so far</h2></div>
+<div class="stage"><div id="bola"></div><ul class="work" id="work"></ul></div><div class="old"><h3>The early worlds where it all began</h3><div id="rows"></div></div></div></section>
 
-<section class="band deep" id="keahlian"><div class="wrap"><div class="top"><h2>From database to screen, I know the way</h2></div><div class="skills" id="skills"></div></div></section>
+<section class="band deep" id="keahlian"><div class="wrap"><div class="top"><h2>The stars I navigate by</h2></div><div class="skills" id="skills"></div></div></section>
 
-<section class="band" id="perjalanan"><div class="wrap"><div class="top"><h2>The path that brought me here</h2></div><ul class="path">
+<section class="band" id="perjalanan"><div class="wrap"><div class="top"><h2>The phases that brought me here</h2></div><ul class="path">
 <li><span>Now</span><h3>Software Engineer at Djoin</h3><p>Where I go deep on backend architecture and distributed systems.</p></li>
 <li><span>Now</span><h3>Tech Founder at Leskoding Edutech &amp; Community</h3><p>Building the technology behind a coding school, from the admin panel to the student portal.</p></li>
 <li><span>2020 – 2021</span><h3>Google Bangkit Academy</h3><p>Cloud Computing learning path, a Google program with Gojek, Traveloka, and Tokopedia.</p></li>
 <li><span>From 2018</span><h3>STMIK Primakara</h3><p>Bachelor's program in Informatics Engineering in Denpasar, Bali.</p></li></ul></div></section>
 </main>
 
-<section class="band end" id="kontak"><div class="wrap"><div class="ajak"><h2>Have an idea waiting to be built?</h2><p>A new project, a collaboration, or a technical chat, tell me about it. I'm all ears.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Copy email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div><div class="aku"><img src="aji.webp" width="900" height="1211" alt="Aji Pandean" loading="lazy"></div></div></section>
+<section class="band end" id="kontak"><div class="wrap"><div class="ajak"><h2>Let's build your next world</h2><p>A new project, a collaboration, or a technical chat, tell me about it. I'm all ears.</p><a class="mail" href="mailto:ajipandean@outlook.com">ajipandean@outlook.com</a><div class="row"><a class="btn cv" href="CV-Aji-Pandean.pdf" download>Download CV</a><button class="btn alt" id="copy">Copy email</button></div><div class="links"><a href="https://linkedin.com/in/ajipandean">linkedin.com/in/ajipandean</a><a href="https://github.com/ajipandean">github.com/ajipandean</a></div></div><div class="aku"><img src="aji.webp" width="900" height="1211" alt="Aji Pandean" loading="lazy"></div></div></section>
 <footer><div class="wrap">Muhamad Aji Pandean Mertayasa, Bali, Indonesia</div></footer>
 <dialog id="visit" aria-labelledby="vjudul"><div class="isi" tabindex="-1"><div id="vdata"></div></div><div class="atas"><button class="btn alt" id="pulang">Back to orbit</button><div id="tujuan" role="group" aria-label="Project locations"></div></div><button id="gulir" aria-label="Scroll down"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v23M3 18l8 8 8-8"/></svg></button></dialog>
 <div id="hint" aria-hidden="true">Drag</div>
@@ -324,9 +337,26 @@ const pins=[...$('bola').querySelectorAll('button')];
 const ikon={'Laravel':['laravel','#ff2d20'],'Filament':['filament','#e08a00'],'Next.js':['nextdotjs','#000'],'OpenAI API':['openai','#000'],'Docker':['docker','#2496ed'],'Go':['go','#00a0c4'],'VOICEVOX':['suara','#3f8f4f'],'SQLite':['sqlite','#0f5f8c'],'Flutter':['flutter','#027dfd'],'PostgreSQL':['postgresql','#4169e1'],'JavaScript':['javascript','#d0a800'],'FrankenPHP':['php','#777bb4'],'TypeScript':['typescript','#3178c6'],'Vite':['vite','#646cff'],'Scratch':['scratch','#4d97ff'],'Vue.js':['vuedotjs','#2fa373'],'GCP':['googlecloud','#4285f4'],'Blade':['kode','#ff2d20'],'React Native':['react','#149eca'],'Figma':['figma','#f24e1e'],'Node.js':['nodedotjs','#5fa04e'],'Express':['express','#000'],'PHP':['php','#777bb4'],'MySQL':['basisdata','#00758f'],'Tailwind CSS':['tailwindcss','#06a5c4'],'Google Cloud Platform':['googlecloud','#4285f4'],'Caddy':['gembok','#1f88c0'],'Git':['git','#f03c2e'],'GitHub':['github','#181717']};
 const tek=s=>`<ul class="tek" aria-label="Technologies">${s.split(', ').map(n=>`<li><svg style="color:${ikon[n][1]}" aria-hidden="true"><use href="logo/teknologi.svg#${ikon[n][0]}"/></svg>${n}</li>`).join('')}</ul>`;
 $('rows').innerHTML=old.map(p=>`<article><div><b>${p.t}</b><p class="when">${p.r}, ${p.d}</p></div><div><p>${p.l}</p></div>${tek(p.s)}</article>`).join('');
-// Bagian terang tiap fase, dari purnama mundur ke sabit: batas gelapnya berupa setengah elips.
-document.querySelectorAll('.path li').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<svg class="fase" style="--t:${[.7,.5,.28,.12][i]}" viewBox="-30 -30 60 60" aria-hidden="true">${i?'':'<filter id="lembut" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter><radialGradient id="wajah" cx=".62" cy=".36" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#dfe9ff"/><stop offset="1" stop-color="#9fbcf2"/></radialGradient><clipPath id="tepi"><circle r="29"/></clipPath>'}<mask id="fase${i}" maskUnits="userSpaceOnUse" x="-34" y="-34" width="68" height="68"><path fill="#fff" filter="url(#lembut)" d="${['M-40-40h80v80h-80z','M0-40H40V40H0V29A17 29 0 0 1 0-29z','M1-40H40V40H1z','M0-40H40V40H0V29A19 29 0 0 0 0-29z'][i]}"/></mask><circle r="29" fill="#0c2154"/><g clip-path="url(#tepi)"><g mask="url(#fase${i})"><circle r="29" fill="url(#wajah)"/><g fill="#6f93d6" opacity=".26"><path d="M-15-14q8-8 17-4 5 6-2 11-6 6-13 3-7-4-2-10zM6-2q9-5 14 2 2 8-6 11-10 1-11-5 0-5 3-8zM-17 5q8-2 11 4 1 7-6 8-8-2-5-12z"/><circle cx="4" cy="19" r="3.4"/><circle cx="18" cy="-13" r="2.8"/><circle cx="-23" cy="-3" r="2"/></g></g></g><circle r="28.6" fill="none" stroke="#b8d0ff" stroke-opacity=".45" stroke-width=".8"/></svg>`));
-$('skills').innerHTML=[['Backend','Clean foundations for products that will grow.','Go, PHP, Laravel, Node.js, Express, PostgreSQL, MySQL, SQLite'],['Web','Designs that stay precise once they become code.','TypeScript, JavaScript, Next.js, Vue.js, Tailwind CSS, Figma'],['Mobile','Write once, run across platforms.','Flutter, React Native'],['Cloud and AI','Ready to ship, with AI where it belongs.','Google Cloud Platform, Docker, Caddy, OpenAI API, Git, GitHub']].map(([h,p,l])=>`<div><h3>${h}</h3><p>${p}</p>${tek(l)}</div>`).join('');
+// Fase bulan. terang(f, r): sisi kanan yang disinari, f dari 0 (bulan baru) sampai 1 (purnama); batas gelapnya setengah elips.
+const terang=(f,r)=>`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.max(.01,Math.abs(1-2*f)*r).toFixed(2)} ${r} 0 0 ${f<.5?0:1} 0 ${-r}z`,FASE=[1,.79,.5,.2];
+document.querySelectorAll('.path li').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<svg class="fase" viewBox="-30 -30 60 60" aria-hidden="true">${i?'':'<filter id="lembut" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>'}<mask id="fase${i}" maskUnits="userSpaceOnUse" x="-34" y="-34" width="68" height="68"><path fill="#fff" filter="url(#lembut)" d="${terang(FASE[i],32)}"/></mask><circle r="29.6" fill="#0c2466"/><image href="bulan.webp" x="-30" y="-30" width="60" height="60" opacity=".1"/><image href="bulan.webp" x="-30" y="-30" width="60" height="60" mask="url(#fase${i})"/></svg>`));
+{const daftar=document.querySelector('.path');
+// Orbitnya parabola: x = 6,4% + 75%·t, y = 78 + 98·t², sama dengan letak keempat bulan (t = 0, 1/3, 2/3, 1).
+daftar.insertAdjacentHTML('beforebegin',`<div class="lintas" aria-hidden="true"><svg viewBox="0 0 1000 260" preserveAspectRatio="none"><linearGradient id="orbit-bulan"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff" stop-opacity=".8"/><stop offset=".8" stop-color="#cfe0ff" stop-opacity=".4"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient><path d="M0 78.700Q500 67.600 1000 230.600" fill="none" stroke="url(#orbit-bulan)" stroke-width="1.200" vector-effect="non-scaling-stroke"/></svg>${[.165,.225,.49,.55,.82,.88,1.14].map(t=>`<svg class="kecil" style="left:${(6.4+75*t).toFixed(1)}%;top:${(78+98*t*t).toFixed(1)}px" viewBox="-11 -11 22 22"><circle r="10" fill="#0c2154" stroke="#b8d0ff" stroke-opacity=".5" stroke-width=".8"/><path d="${terang(t>1?.07:1-t*.8,10)}" fill="#dfe9ff"/></svg>`).join('')}</div>`);
+// Saat terlihat, cahaya merambat dari bulan baru sampai fasenya, mulai dari yang terlama.
+if(!still){const tepi=[...daftar.querySelectorAll('mask path')],atur=(i,k)=>tepi[i].setAttribute('d',terang(FASE[i]*k,32));tepi.forEach((_,i)=>atur(i,.02));
+const bulan=[...daftar.querySelectorAll('.fase')],lintas=daftar.previousElementSibling,sudah=[];
+const mulai=(i,tunda)=>{if(sudah[i])return;sudah[i]=1;const t0=performance.now()+tunda,jalan=t=>{const k=Math.min(1,Math.max(0,(t-t0)/2200));atur(i,Math.max(.02,1-(1-k)**3));if(k<1)requestAnimationFrame(jalan)};requestAnimationFrame(jalan)};
+// Layar lebar: semua menunggu bulan terakhir (letaknya paling rendah) terlihat. Layar sempit: masing-masing.
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=bulan.indexOf(e.target);if(innerWidth<=900)mulai(i,200);else if(i==3){lintas.classList.add('mulai');bulan.forEach((_,k)=>mulai(k,(3-k)*450))}}),{threshold:.4});bulan.forEach(e=>io.observe(e))}}
+// Langit tiap kartu, dari posisi bintang aslinya: nama rasi, [x, y, jari-jari, nama, x dan y nama], garis.
+const RASI=[['Aries',[[139,38,1.9],[284,100,2.9,'Hamal',294,90],[328,139,2.5,'Sheratan',341,140],[333,162,1.7]],'M139 38 284 100 328 139 333 162'],
+['Taurus',[[137,84,2.2],[229,120,3.6,'Aldebaran',159,141],[240,125,2.0],[253,126,1.8],[249,114,1.7],[241,104,1.9],[160,38,3.1,'Elnath',172,35],[282,146,2.0],[335,162,1.8],[299,73,2.3,'Pleiades',311,76],[297,74,1.9],[303,73,1.8],[301,71,1.7],[302,71,1.6],[301,74,1.6]],'M137 84 229 120 240 125 253 126 249 114 241 104 160 38M253 126 282 146 335 162'],
+['Cassiopeia',[[338,111,2.7,'Caph',349,105],[276,162,2.8,'Schedar',289,170],[239,96,2.8],[180,101,2.4],[134,38,2.0]],'M338 111 276 162 239 96 180 101 134 38'],
+['Ursa Major',[[103,162,3.0,'Alkaid',115,172],[158,114,2.8,'Mizar',152,102],[205,111,3.0],[262,102,2.1],[296,136,2.6],[369,93,2.6],[351,38,3.0,'Dubhe',363,35]],'M103 162 158 114 205 111 262 102 296 136 369 93 351 38 262 102']];
+const langitRasi=([n,b,g],i)=>`<svg class="rasi" viewBox="0 0 480 190" aria-hidden="true">${i?'':'<defs><radialGradient id="pijar"><stop offset="0" stop-color="#cfe0ff"/><stop offset=".25" stop-color="#7db4ff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6df0" stop-opacity="0"/></radialGradient><radialGradient id="kabut"><stop offset="0" stop-color="#3f74f0" stop-opacity=".5"/><stop offset=".5" stop-color="#2b4fc4" stop-opacity=".2"/><stop offset="1" stop-color="#2b4fc4" stop-opacity="0"/></radialGradient></defs>'}<ellipse cx="${[300,190,250,220][i]}" cy="95" rx="270" ry="74" transform="rotate(${[24,14,-14,-18][i]} 240 95)" fill="url(#kabut)"/><g class="kisi">${[120,200,280,360].map(r=>`<circle cx="240" cy="-120" r="${r}"/>`).join('')}${[-60,-36,-12,12,36,60].map(a=>`<path d="M240-120V320" transform="rotate(${a} 240 -120)"/>`).join('')}</g>${Array.from({length:80},(_,k)=>`<circle cx="${(k*193+i*71+37)%480}" cy="${(k*k*7+k*83+i*47)%190}" r="${.4+k%4*.22}" opacity="${.22+k%5*.11}"/>`).join('')}<path class="garisnya" pathLength="1" d="${g}"/>${b.map(([x,y,r,t,u,v],k)=>`<g class="bin" style="--i:${k}">${r>2.2||t?`<circle class="${t?'nyala':''}" cx="${x}" cy="${y}" r="${r*5}" fill="url(#pijar)"/>`:''}<circle cx="${x}" cy="${y}" r="${r}"/>${t?`<text x="${u}" y="${v}">${t}</text>`:''}</g>`).join('')}<text class="nama" x="${i==3?28:452}" y="34" text-anchor="${i==3?'start':'end'}">${n}</text></svg>`;
+$('skills').innerHTML=[['Backend','Clean foundations for products that will grow.','Go, PHP, Laravel, Node.js, Express, PostgreSQL, MySQL, SQLite'],['Web','Designs that stay precise once they become code.','TypeScript, JavaScript, Next.js, Vue.js, Tailwind CSS, Figma'],['Mobile','Write once, run across platforms.','Flutter, React Native'],['Cloud and AI','Ready to ship, with AI where it belongs.','Google Cloud Platform, Docker, Caddy, OpenAI API, Git, GitHub']].map(([h,p,l],i)=>`<div>${langitRasi(RASI[i],i)}<h3>${h}</h3><p>${p}</p>${tek(l)}</div>`).join('');
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('terbit');io.unobserve(e.target)}}),{threshold:.45});document.querySelectorAll('.rasi').forEach(e=>io.observe(e))}
 
 
 const ease='cubic-bezier(.2,.8,.2,1)';
@@ -352,13 +382,13 @@ const JAUH=[-9e3,-9e3];let waktu=20,sudut=.7,laju=0,condong=0,mau=0,kena=0,gulir
 const inti=document.querySelector('.inti'),baris=[...inti.querySelectorAll('h1 span,li')];
 // Layar sempit: galaksi lebih kecil dan berdiri miring supaya lengannya tetap terlihat.
 const ukur=()=>{const w=pahlawan.clientWidth,h=pahlawan.clientHeight,u=potret.querySelector('.ukur'),R=u.offsetWidth,cy=u.offsetTop,s=Math.min(devicePixelRatio,2,Math.sqrt((innerWidth<700?7e5:2.4e6)/(w*h)));kanvas.width=w*s;kanvas.height=h*s;
-kotak={w,h,R,cy,s,bentuk:w/R<3.4?[.74,.86,-1.05]:[1,1.02,-.32],letak:baris.map(e=>{let x=w/2-inti.offsetWidth/2,y=cy-inti.offsetHeight/2;for(let p=e;p&&p!=inti;p=p.offsetParent){x+=p.offsetLeft;y+=p.offsetTop}return[x,y]})};lukis()};
-const lukis=()=>{const{w,h,R,cy,s,bentuk,letak}=kotak;
-if(galaksi){const g=galaksi;gl.viewport(0,0,kanvas.width,kanvas.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(g.res,kanvas.width,kanvas.height);gl.uniform1f(g.gulir,gulir);gl.uniform2f(g.pusat,w/2*s,(h-cy-gulir*h*.45)*s);gl.uniform2f(g.titik,titik[0]*s,(h-titik[1])*s);gl.uniform3f(g.bentuk,...bentuk);gl.uniform1f(g.R,R*s);gl.uniform1f(g.kena,kena);gl.uniform1f(g.sudut,sudut);gl.uniform1f(g.condong,condong);gl.uniform1f(g.dpr,s);gl.drawArrays(gl.POINTS,0,JML)}
+kotak={w,h,t:pahlawan.querySelector('.wrap').offsetHeight,R,cy,s,bentuk:w/R<3.4?[.74,.86,-1.05]:[1,1.02,-.32],letak:baris.map(e=>{let x=w/2-inti.offsetWidth/2,y=cy-inti.offsetHeight/2;for(let p=e;p&&p!=inti;p=p.offsetParent){x+=p.offsetLeft;y+=p.offsetTop}return[x,y]})};lukis()};
+const lukis=()=>{const{w,h,t,R,cy,s,bentuk,letak}=kotak;
+if(galaksi){const g=galaksi;gl.viewport(0,0,kanvas.width,kanvas.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(g.res,kanvas.width,kanvas.height);gl.uniform1f(g.gulir,gulir);gl.uniform2f(g.pusat,w/2*s,(h-cy-gulir*t*.45)*s);gl.uniform2f(g.titik,titik[0]*s,(h-titik[1])*s);gl.uniform3f(g.bentuk,...bentuk);gl.uniform1f(g.R,R*s);gl.uniform1f(g.kena,kena);gl.uniform1f(g.sudut,sudut);gl.uniform1f(g.condong,condong);gl.uniform1f(g.dpr,s);gl.drawArrays(gl.POINTS,0,JML)}
 const a=sudut+2.6,l=Math.hypot(Math.cos(a),Math.sin(a)*.6),x=Math.cos(a)/l,y=Math.sin(a)*.6/l;pahlawan.style.setProperty('--jl',(2.05+1.6*Math.sin(Math.PI*Math.min(1,kena*1.6))).toFixed(3));
 baris.forEach((e,i)=>{e.style.setProperty('--gx',(w/2+x*R-letak[i][0]).toFixed(1)+'px');e.style.setProperty('--gy',(cy-y*R-letak[i][1]).toFixed(1)+'px')})};
 // Posisi gulir membuka galaksi dan memudarkan nama, gerakannya ikut mendorong putaran; k: seberapa cepat menyusul.
-const ikuti=k=>{const g=Math.min(1,Math.max(0,scrollY/kotak.h));if(!paused)laju+=(g-gulir)*k*1.6;gulir=Math.abs(g-gulir)<.0005?g:gulir+(g-gulir)*k;inti.style.opacity=Math.max(0,1-gulir*1.7);inti.style.transform=`translateY(${(gulir*kotak.h*.12).toFixed(1)}px) scale(${(1+gulir*.35).toFixed(3)})`;lukis()};
+const ikuti=k=>{const g=Math.min(1,Math.max(0,scrollY/kotak.t));if(!paused)laju+=(g-gulir)*k*1.6;gulir=Math.abs(g-gulir)<.0005?g:gulir+(g-gulir)*k;inti.style.opacity=Math.max(0,1-gulir*1.7);inti.style.transform=`translateY(${(gulir*kotak.t*.12).toFixed(1)}px) scale(${(1+gulir*.35).toFixed(3)})`;lukis()};
 addEventListener('scroll',()=>{if(paused&&!still&&kotak&&gulir+scrollY)ikuti(1)},{passive:true});
 const edar=dt=>{if(!kotak)return;const d=dt/1000;waktu+=d;if(kena&&(kena+=d*.42)>1)kena=0;
 if(!pegang){laju*=Math.exp(-d*1.6);mau=Math.sin(waktu*.13)*.18}sudut+=(laju+.035)*d;condong+=(mau-condong)*(1-Math.exp(-d*(pegang?14:3.2)));
